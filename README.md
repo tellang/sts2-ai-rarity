@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
 
-The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color.
+The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
 
 ![Cards that become S when upgraded](docs/upgrade.gif)
 
@@ -27,7 +27,13 @@ I wanted to know what the AI rates highly without looking up stats at every card
 | D | 5% or more | Yellowed, like an old photo |
 | F | Under 5% | Black and white, worn edges |
 
-The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
+Tiers show in rewards, the shop, your deck, your hand and the compendium.
+
+## Card art mods
+
+If another mod changes a card's art, the effects go on top of the new art. All screenshots on this page use the default art. Cards that another mod already turned into full art keep their layout.
+
+Tested with: [Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680), [SilentCardAnimerRework](https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717), [IroncladFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290), [RegentFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411), [NecrobinderCardPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968), [Mechaneko Defect card art](https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269)
 
 ## Upgrades
 
@@ -35,7 +41,7 @@ When an upgrade takes a card to S, the frame disappears and the art fills the ca
 
 ![Upgrading at a campfire](docs/smith.gif)
 
-## Where the tiers come from
+## Data
 
 ![Tiers before and after upgrading](docs/upgrade-tiers.jpg)
 
@@ -65,7 +71,7 @@ Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or
 - Game version 0.115.0 or later (currently the public-beta branch)
 - [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 or later
 
-## Good to know
+## Notes
 
 - Tiers are averages over many runs. They do not look at your current deck.
 - Cards from other mods, and cards offered fewer than 50 times, keep their normal look.

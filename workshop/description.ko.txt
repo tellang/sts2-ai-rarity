@@ -1,11 +1,11 @@
-AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에도 등급 색 테두리를 두릅니다.
+AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에도 등급 색 테두리가 생깁니다. 일러스트는 바꾸지 않아서 쓰던 일러스트 모드와 함께 쓸 수 있습니다.
 
-[h2]제작 의도[/h2]
+[h2]만든 이유[/h2]
 승천 10 승률이 92%인 AI는 사람과 다른 카드를 고릅니다. 돌 갑옷을 고른 비율은 플레이어가 19%, AI가 81%입니다. 정밀은 반대로 플레이어가 37%, AI가 1%입니다.
 
 AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다 통계를 찾아보기는 번거롭습니다. 그래서 AI의 선택률을 레어도처럼 카드에 입혔습니다.
 
-[h2]등급별 모습[/h2]
+[h2]등급표[/h2]
 [table]
 [tr][th]등급[/th][th]AI 선택률[/th][th]카드 모습[/th][/tr]
 [tr][td]S[/td][td]70% 이상[/td][td]틀 없는 전체 일러스트, 무지개 광택[/td][/tr]
@@ -15,9 +15,14 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 [tr][td]D[/td][td]5% 이상[/td][td]누렇게 바랜 색[/td][/tr]
 [tr][td]F[/td][td]5% 미만[/td][td]흑백, 해진 가장자리[/td][/tr]
 [/table]
-새 그림을 넣지 않고 카드에 있는 일러스트에 효과만 입힙니다. 보상, 상점, 덱, 손패, 도감에 모두 적용됩니다.
+보상, 상점, 덱, 손패, 도감에 모두 적용됩니다.
 
-[h2]강화 효과[/h2]
+[h2]일러스트 모드 호환[/h2]
+다른 모드로 일러스트를 바꿨다면 바뀐 그림에 효과가 들어갑니다. 이 페이지의 스크린샷은 모두 기본 일러스트로 찍었습니다. 다른 모드가 이미 전체 일러스트로 만든 카드는 그 배치를 그대로 둡니다.
+
+같이 켜서 확인한 모드: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
+
+[h2]카드 강화[/h2]
 [img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
 강화해서 S가 되는 카드는 그 순간 틀이 사라지고 일러스트가 카드를 채웁니다. 2막에서 악마의 형상은 A에서 S로, 버퍼는 B에서 S로 오릅니다. 모닥불에서 카드를 고르면 강화 전후 모습을 나란히 볼 수 있습니다.
 
@@ -32,24 +37,24 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 [/list]
 플레이어 수치는 [url=https://spire-codex.com]Spire Codex[/url]의 승천 10 통계입니다.
 
-[h2]유물 등급[/h2]
+[h2]유물[/h2]
 AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수 없습니다. 그래서 대부분의 유물은 Spire Codex의 플레이어 통계를 따릅니다. 고대 유물은 여러 개 중 하나를 고르므로 AlphaDefect의 선택률을 씁니다. D 유물은 누렇게 바래고 F 유물은 흑백이 됩니다. 시작 유물에는 등급이 없습니다.
 
 [h2]설정[/h2]
-게임 설정의 Mod Configuration (BaseLib)에서 바꿉니다. 카드와 유물 표시를 따로 끌 수 있고 전체 일러스트, 광택, 빛바램, 움직임도 하나씩 끌 수 있습니다. 한국어, 영어, 중국어(간체)를 지원합니다.
+게임 설정의 Mod Configuration (BaseLib)에서 바꿉니다. 카드와 유물 표시를 따로 끌 수 있고 전체 일러스트, 광택, 빛바램, 움직임도 하나씩 끌 수 있습니다. 설정 화면은 한국어, 영어, 중국어(간체)를 지원합니다.
 
-[h2]필요한 버전[/h2]
+[h2]지원 버전[/h2]
 [list]
 [*] 게임 0.115.0 이상 (현재 public-beta)
 [*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url] 3.4.10 이상
 [/list]
 
-[h2]참고 사항[/h2]
+[h2]참고[/h2]
 [list]
 [*] 등급은 여러 판의 평균입니다. 지금 덱에 맞는 카드를 추천하지는 않습니다.
 [*] 다른 모드가 추가한 카드와 기록이 50번 미만인 카드는 원래 모습으로 나옵니다.
 [*] 겉모습만 바꾸며 카드 수치와 게임 규칙은 그대로입니다.
 [/list]
 
-[h2]소스 코드와 제보[/h2]
+[h2]소스 코드[/h2]
 [url=https://github.com/tellang/sts2-ai-rarity]GitHub[/url]에 소스 코드와 등급 데이터가 있습니다. 버그와 의견은 Issues에 남겨 주세요. PR도 받습니다.

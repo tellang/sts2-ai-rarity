@@ -1,3 +1,3 @@
-English: AI Rarity: Card Tiers from AI Pick Rates
-한국어: AI 레어도: AI 선택률로 나눈 카드 등급
-简体中文: AI 稀有度：按 AI 选取率显示卡牌评级
+English: AI Rarity (Card & Relic Tiers)
+한국어: AI 레어도 (카드/유물 등급)
+简体中文: AI 稀有度（卡牌/遗物评级）

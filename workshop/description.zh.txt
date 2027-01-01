@@ -1,11 +1,11 @@
-AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的描边。
+这个模组让 AI 越常选的牌看起来越稀有。遗物会加上评级颜色的描边。本模组不替换卡图，可以和你正在用的卡图模组一起使用。
 
 [h2]制作初衷[/h2]
 有个 AI 在进阶10的胜率是 92%，选牌却和玩家很不一样。岩石铠甲的选取率，玩家是 19%，AI 是 81%。精准正好相反，玩家 37%，AI 只有 1%。
 
 我想知道 AI 看重哪些牌，但每次选牌都去查数据太麻烦，所以把 AI 的选取率做成了卡牌的稀有度外观。
 
-[h2]评级外观[/h2]
+[h2]评级一览[/h2]
 [table]
 [tr][th]评级[/th][th]AI 选取率[/th][th]卡牌外观[/th][/tr]
 [tr][td]S[/td][td]70% 及以上[/td][td]无边框全图，彩虹闪光[/td][/tr]
@@ -15,13 +15,18 @@ AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的�
 [tr][td]D[/td][td]5% 及以上[/td][td]像旧照片一样泛黄[/td][/tr]
 [tr][td]F[/td][td]低于 5%[/td][td]黑白，边缘磨损[/td][/tr]
 [/table]
-模组不添加新卡图，只在卡牌现有的卡图上加效果。奖励、商店、牌组、手牌和图鉴里都会显示。
+奖励、商店、牌组、手牌和图鉴里都会显示。
 
-[h2]升级效果[/h2]
+[h2]兼容卡图模组[/h2]
+如果其他模组换了卡图，效果会直接加在换好的卡图上。本页截图用的都是原版卡图。其他模组已经做成全图的卡牌，会保留原来的布局。
+
+已测试可同时使用：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
+
+[h2]卡牌升级[/h2]
 [img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
 如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。
 
-[h2]评级依据[/h2]
+[h2]数据来源[/h2]
 [list]
 [*] 使用的 AI：[url=https://github.com/YuuLuo/spirenet]SpireNet v2.2[/url]（作者 YuuLuo）
 [*] 对局：进阶10，每个角色 1,000 局，数据来自 [url=https://github.com/zyf072/Spire2_AIAdvisor]AI决策学习[/url]（作者 zyf072）
@@ -32,7 +37,7 @@ AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的�
 [/list]
 玩家数据是 [url=https://spire-codex.com]Spire Codex[/url] 的进阶10统计。
 
-[h2]遗物评级[/h2]
+[h2]遗物[/h2]
 AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大部分遗物使用 Spire Codex 的玩家数据。先古遗物是多选一，使用 AlphaDefect 的选取率。D 级遗物会泛黄，F 级遗物会变成黑白。初始遗物没有评级。
 
 [h2]设置[/h2]
@@ -44,12 +49,12 @@ AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大�
 [*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url] 3.4.10 或更高版本
 [/list]
 
-[h2]说明[/h2]
+[h2]注意事项[/h2]
 [list]
 [*] 评级是大量对局的平均结果，不会根据你当前的牌组推荐卡牌。
 [*] 其他模组添加的卡牌，以及出现不到 50 次的卡牌，会保持原样。
 [*] 只改变外观，不改动卡牌数值和游戏规则。
 [/list]
 
-[h2]源代码与反馈[/h2]
+[h2]源码与反馈[/h2]
 源代码和评级数据都在 [url=https://github.com/tellang/sts2-ai-rarity]GitHub[/url]。遇到问题或有建议，请提交 Issue，也欢迎 PR。

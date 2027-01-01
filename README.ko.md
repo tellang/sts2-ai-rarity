@@ -2,19 +2,19 @@
 
 [한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
 
-AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에도 등급 색 테두리를 두릅니다.
+AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에도 등급 색 테두리가 생깁니다. 일러스트는 바꾸지 않아서 쓰던 일러스트 모드와 함께 쓸 수 있습니다.
 
 ![강화로 S가 되는 카드](docs/upgrade.gif)
 
 ![적용 전, AI 선택률, 적용 후](workshop/previews/02-compare.jpg)
 
-## 제작 의도
+## 만든 이유
 
 승천 10 승률이 92%인 AI는 사람과 다른 카드를 고릅니다. 돌 갑옷을 고른 비율은 플레이어가 19%, AI가 81%입니다. 정밀은 반대로 플레이어가 37%, AI가 1%입니다.
 
 AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다 통계를 찾아보기는 번거롭습니다. 그래서 AI의 선택률을 레어도처럼 카드에 입혔습니다.
 
-## 등급별 모습
+## 등급표
 
 ![S부터 F까지 카드 모습](docs/tiers.jpg)
 
@@ -27,9 +27,15 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 | D | 5% 이상 | 누렇게 바랜 색 |
 | F | 5% 미만 | 흑백, 해진 가장자리 |
 
-새 그림을 넣지 않고 카드에 있는 일러스트에 효과만 입힙니다. 보상, 상점, 덱, 손패, 도감에 모두 적용됩니다.
+보상, 상점, 덱, 손패, 도감에 모두 적용됩니다.
 
-## 강화 효과
+## 일러스트 모드 호환
+
+다른 모드로 일러스트를 바꿨다면 바뀐 그림에 효과가 들어갑니다. 이 페이지의 스크린샷은 모두 기본 일러스트로 찍었습니다. 다른 모드가 이미 전체 일러스트로 만든 카드는 그 배치를 그대로 둡니다.
+
+같이 켜서 확인한 모드: [Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680), [SilentCardAnimerRework](https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717), [IroncladFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290), [RegentFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411), [NecrobinderCardPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968), [Mechaneko Defect card art](https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269)
+
+## 카드 강화
 
 강화해서 S가 되는 카드는 그 순간 틀이 사라지고 일러스트가 카드를 채웁니다. 2막에서 악마의 형상은 A에서 S로, 버퍼는 B에서 S로 오릅니다. 모닥불에서 카드를 고르면 강화 전후 모습을 나란히 볼 수 있습니다.
 
@@ -48,7 +54,7 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 
 플레이어 수치는 [Spire Codex](https://spire-codex.com)의 승천 10 통계입니다.
 
-## 유물 등급
+## 유물
 
 ![유물 등급 색](workshop/previews/05-relics.jpg)
 
@@ -58,14 +64,14 @@ AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수
 
 ![설정 화면](docs/settings-kor.jpg)
 
-게임 설정의 Mod Configuration (BaseLib)에서 바꿉니다. 카드와 유물 표시를 따로 끌 수 있고 전체 일러스트, 광택, 빛바램, 움직임도 하나씩 끌 수 있습니다. 한국어, 영어, 중국어(간체)를 지원합니다.
+게임 설정의 Mod Configuration (BaseLib)에서 바꿉니다. 카드와 유물 표시를 따로 끌 수 있고 전체 일러스트, 광택, 빛바램, 움직임도 하나씩 끌 수 있습니다. 설정 화면은 한국어, 영어, 중국어(간체)를 지원합니다.
 
-## 필요한 버전
+## 지원 버전
 
 - 게임 0.115.0 이상 (현재 public-beta)
 - [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 이상
 
-## 참고 사항
+## 참고
 
 - 등급은 여러 판의 평균입니다. 지금 덱에 맞는 카드를 추천하지는 않습니다.
 - 다른 모드가 추가한 카드와 기록이 50번 미만인 카드는 원래 모습으로 나옵니다.

@@ -1,4 +1,4 @@
-The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color.
+The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
 
 [h2]Why I made it[/h2]
 An AI that wins 92% of its Ascension 10 runs drafts differently from people. Players take Stone Armor 19% of the time but the AI takes it 81% of the time. Accuracy goes the other way: 37% for players, 1% for the AI.
@@ -15,13 +15,18 @@ I wanted to know what the AI rates highly without looking up stats at every card
 [tr][td]D[/td][td]5% or more[/td][td]Yellowed, like an old photo[/td][/tr]
 [tr][td]F[/td][td]Under 5%[/td][td]Black and white, worn edges[/td][/tr]
 [/table]
-The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
+Tiers show in rewards, the shop, your deck, your hand and the compendium.
+
+[h2]Card art mods[/h2]
+If another mod changes a card's art, the effects go on top of the new art. All screenshots on this page use the default art. Cards that another mod already turned into full art keep their layout.
+
+Tested with: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
 
 [h2]Upgrades[/h2]
 [img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
 When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
 
-[h2]Where the tiers come from[/h2]
+[h2]Data[/h2]
 [list]
 [*] AI: [url=https://github.com/YuuLuo/spirenet]SpireNet v2.2[/url] by YuuLuo
 [*] Runs: 1,000 per character at Ascension 10, from the stats in [url=https://github.com/zyf072/Spire2_AIAdvisor]AI Decision Tutor[/url] by zyf072
@@ -44,7 +49,7 @@ Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or
 [*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url] 3.4.10 or later
 [/list]
 
-[h2]Good to know[/h2]
+[h2]Notes[/h2]
 [list]
 [*] Tiers are averages over many runs. They do not look at your current deck.
 [*] Cards from other mods, and cards offered fewer than 50 times, keep their normal look.

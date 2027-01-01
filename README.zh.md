@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
 
-AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的描边。
+这个模组让 AI 越常选的牌看起来越稀有。遗物会加上评级颜色的描边。本模组不替换卡图，可以和你正在用的卡图模组一起使用。
 
 ![升级后变成 S 的卡牌](docs/upgrade.gif)
 
@@ -14,7 +14,7 @@ AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的�
 
 我想知道 AI 看重哪些牌，但每次选牌都去查数据太麻烦，所以把 AI 的选取率做成了卡牌的稀有度外观。
 
-## 评级外观
+## 评级一览
 
 ![S 到 F 的卡牌外观](docs/tiers.jpg)
 
@@ -27,15 +27,21 @@ AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的�
 | D | 5% 及以上 | 像旧照片一样泛黄 |
 | F | 低于 5% | 黑白，边缘磨损 |
 
-模组不添加新卡图，只在卡牌现有的卡图上加效果。奖励、商店、牌组、手牌和图鉴里都会显示。
+奖励、商店、牌组、手牌和图鉴里都会显示。
 
-## 升级效果
+## 兼容卡图模组
+
+如果其他模组换了卡图，效果会直接加在换好的卡图上。本页截图用的都是原版卡图。其他模组已经做成全图的卡牌，会保留原来的布局。
+
+已测试可同时使用：[Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680)、[SilentCardAnimerRework](https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717)、[IroncladFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290)、[RegentFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411)、[NecrobinderCardPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968)、[Mechaneko Defect card art](https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269)
+
+## 卡牌升级
 
 如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。
 
 ![火堆升级画面](docs/smith.gif)
 
-## 评级依据
+## 数据来源
 
 ![升级前后的评级](docs/upgrade-tiers.jpg)
 
@@ -48,7 +54,7 @@ AI 越常选的卡牌，看起来就越稀有。遗物会加上评级颜色的�
 
 玩家数据是 [Spire Codex](https://spire-codex.com) 的进阶10统计。
 
-## 遗物评级
+## 遗物
 
 ![遗物评级颜色](workshop/previews/05-relics.jpg)
 
@@ -65,7 +71,7 @@ AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大�
 - 游戏 0.115.0 或更高版本（目前为 public-beta 测试版）
 - [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 或更高版本
 
-## 说明
+## 注意事项
 
 - 评级是大量对局的平均结果，不会根据你当前的牌组推荐卡牌。
 - 其他模组添加的卡牌，以及出现不到 50 次的卡牌，会保持原样。
