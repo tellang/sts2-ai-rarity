@@ -4,7 +4,9 @@
 
 The more often an AI picks a card, the rarer this mod makes it look. Relics get a tier color too.
 
-![Before, AI pick rate, after](workshop/previews/01-compare.jpg)
+![Cards that become S when upgraded](docs/upgrade.gif)
+
+![Before, AI pick rate, after](workshop/previews/02-compare.jpg)
 
 ## Why I made it
 
@@ -14,7 +16,7 @@ I wanted to know what the AI rates highly without looking up stats at every card
 
 ## Tiers
 
-![Cards from S to F](workshop/previews/03-tiers.jpg)
+![Cards from S to F](workshop/previews/04-tiers.jpg)
 
 | Tier | AI pick rate | Card |
 | --- | --- | --- |
@@ -27,9 +29,15 @@ I wanted to know what the AI rates highly without looking up stats at every card
 
 The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
 
+## Upgrades
+
+When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
+
+![Upgrading at a campfire](docs/smith.gif)
+
 ## Where the tiers come from
 
-![Tiers before and after upgrading](workshop/previews/04-upgrade.jpg)
+![Tiers before and after upgrading](docs/upgrade-tiers.jpg)
 
 - AI: [SpireNet v2.2](https://github.com/YuuLuo/spirenet) by YuuLuo
 - Runs: 1,000 per character at Ascension 10, from the stats in [AI Decision Tutor](https://github.com/zyf072/Spire2_AIAdvisor) by zyf072
@@ -42,13 +50,13 @@ Player numbers are Ascension 10 stats from [Spire Codex](https://spire-codex.com
 
 ## Relics
 
-![Relic tier colors](workshop/previews/05-relics.jpg)
+![Relic tier colors](workshop/previews/06-relics.jpg)
 
 The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates.
 
 ## Settings
 
-![Settings screen](workshop/previews/07-settings.jpg)
+![Settings screen](workshop/previews/08-settings.jpg)
 
 Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or relics, and switch full art, foil, fading and animation one by one. The settings are in English, Korean and Simplified Chinese.
 

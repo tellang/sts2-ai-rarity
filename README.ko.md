@@ -4,7 +4,9 @@
 
 AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에는 등급 색을 넣습니다.
 
-![적용 전, AI 선택률, 적용 후](workshop/previews/01-compare.jpg)
+![강화로 S가 되는 카드](docs/upgrade.gif)
+
+![적용 전, AI 선택률, 적용 후](workshop/previews/02-compare.jpg)
 
 ## 제작 의도
 
@@ -14,7 +16,7 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 
 ## 등급별 모습
 
-![S부터 F까지 카드 모습](workshop/previews/03-tiers.jpg)
+![S부터 F까지 카드 모습](workshop/previews/04-tiers.jpg)
 
 | 등급 | AI 선택률 | 카드 모습 |
 | --- | --- | --- |
@@ -27,9 +29,15 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 
 새 그림을 넣지 않고 카드에 있는 일러스트에 효과만 입힙니다. 보상, 상점, 덱, 손패, 도감에 모두 적용됩니다.
 
+## 강화 효과
+
+강화해서 S가 되는 카드는 그 순간 틀이 사라지고 일러스트가 카드를 채웁니다. 2막에서 악마의 형상은 A에서 S로, 버퍼는 B에서 S로 오릅니다. 모닥불에서 카드를 고르면 강화 전후 모습을 나란히 볼 수 있습니다.
+
+![모닥불 강화 화면](docs/smith.gif)
+
 ## 등급 기준
 
-![강화 전후 등급](workshop/previews/04-upgrade.jpg)
+![강화 전후 등급](docs/upgrade-tiers.jpg)
 
 - 사용한 AI: [SpireNet v2.2](https://github.com/YuuLuo/spirenet) (제작 YuuLuo)
 - 기록: 승천 10, 캐릭터당 1,000판. [AI Decision Tutor](https://github.com/zyf072/Spire2_AIAdvisor)(제작 zyf072)에 실린 통계
@@ -42,7 +50,7 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 
 ## 유물 등급
 
-![유물 등급 색](workshop/previews/05-relics.jpg)
+![유물 등급 색](workshop/previews/06-relics.jpg)
 
 AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수 없습니다. 그래서 대부분의 유물은 Spire Codex의 플레이어 통계를 따릅니다. 고대 유물은 여러 개 중 하나를 고르므로 AlphaDefect의 선택률을 씁니다.
 

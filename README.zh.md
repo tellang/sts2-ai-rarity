@@ -4,7 +4,9 @@
 
 AI 越常选的卡牌，看起来就越稀有。遗物也会显示评级颜色。
 
-![使用前、AI 选取率、使用后](workshop/previews/01-compare.jpg)
+![升级后变成 S 的卡牌](docs/upgrade.gif)
+
+![使用前、AI 选取率、使用后](workshop/previews/02-compare.jpg)
 
 ## 制作初衷
 
@@ -14,7 +16,7 @@ AI 越常选的卡牌，看起来就越稀有。遗物也会显示评级颜色�
 
 ## 评级外观
 
-![S 到 F 的卡牌外观](workshop/previews/03-tiers.jpg)
+![S 到 F 的卡牌外观](workshop/previews/04-tiers.jpg)
 
 | 评级 | AI 选取率 | 卡牌外观 |
 | --- | --- | --- |
@@ -27,9 +29,15 @@ AI 越常选的卡牌，看起来就越稀有。遗物也会显示评级颜色�
 
 模组不添加新卡图，只在卡牌现有的卡图上加效果。奖励、商店、牌组、手牌和图鉴里都会显示。
 
+## 升级效果
+
+如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。
+
+![火堆升级画面](docs/smith.gif)
+
 ## 评级依据
 
-![升级前后的评级](workshop/previews/04-upgrade.jpg)
+![升级前后的评级](docs/upgrade-tiers.jpg)
 
 - 使用的 AI：[SpireNet v2.2](https://github.com/YuuLuo/spirenet)（作者 YuuLuo）
 - 对局：进阶10，每个角色 1,000 局，数据来自 [AI决策学习](https://github.com/zyf072/Spire2_AIAdvisor)（作者 zyf072）
@@ -42,7 +50,7 @@ AI 越常选的卡牌，看起来就越稀有。遗物也会显示评级颜色�
 
 ## 遗物评级
 
-![遗物评级颜色](workshop/previews/05-relics.jpg)
+![遗物评级颜色](workshop/previews/06-relics.jpg)
 
 AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大部分遗物使用 Spire Codex 的玩家数据。先古遗物是多选一，使用 AlphaDefect 的选取率。
 

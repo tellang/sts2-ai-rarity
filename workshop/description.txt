@@ -17,6 +17,9 @@ I wanted to know what the AI rates highly without looking up stats at every card
 [/table]
 The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
 
+[h2]Upgrades[/h2]
+When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
+
 [h2]Where the tiers come from[/h2]
 [list]
 [*] AI: [url=https://github.com/YuuLuo/spirenet]SpireNet v2.2[/url] by YuuLuo
