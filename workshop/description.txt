@@ -1,4 +1,4 @@
-The more often an AI picks a card, the rarer this mod makes it look. Relics get a tier color too.
+The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color.
 
 [h2]Why I made it[/h2]
 An AI that wins 92% of its Ascension 10 runs drafts differently from people. Players take Stone Armor 19% of the time but the AI takes it 81% of the time. Accuracy goes the other way: 37% for players, 1% for the AI.
@@ -12,8 +12,8 @@ I wanted to know what the AI rates highly without looking up stats at every card
 [tr][td]A[/td][td]50% or more[/td][td]Gold name, gold foil[/td][/tr]
 [tr][td]B[/td][td]30% or more[/td][td]Purple name, light foil[/td][/tr]
 [tr][td]C[/td][td]15% or more[/td][td]Unchanged[/td][/tr]
-[tr][td]D[/td][td]5% or more[/td][td]Faded color[/td][/tr]
-[tr][td]F[/td][td]Under 5%[/td][td]Gray and scratched[/td][/tr]
+[tr][td]D[/td][td]5% or more[/td][td]Yellowed, like an old photo[/td][/tr]
+[tr][td]F[/td][td]Under 5%[/td][td]Black and white, worn edges[/td][/tr]
 [/table]
 The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
 
@@ -33,7 +33,7 @@ When an upgrade takes a card to S, the frame disappears and the art fills the ca
 Player numbers are Ascension 10 stats from [url=https://spire-codex.com]Spire Codex[/url].
 
 [h2]Relics[/h2]
-The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates.
+The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates. D relics turn yellow and F relics turn black and white. Starting relics have no tier.
 
 [h2]Settings[/h2]
 Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or relics, and switch full art, foil, fading and animation one by one. The settings are in English, Korean and Simplified Chinese.

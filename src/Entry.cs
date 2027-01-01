@@ -7,6 +7,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Entities.UI;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
@@ -62,6 +63,8 @@ public static class Tiers
 
     public static string? Of(RelicModel relic)
     {
+        // Nobody picks a starting relic.
+        if (relic.Rarity == RelicRarity.Starter) return null;
         string id = relic.Id.Entry;
         if (Character() is { } character && Table.Relics.TryGetValue(character, out var relics)) return relics.GetValueOrDefault(id);
         return Table.Relics.Values.Select(all => all.GetValueOrDefault(id)).FirstOrDefault(tier => tier != null);
@@ -80,34 +83,66 @@ public static class Tiers
 
 public static class Look
 {
-    private const string FoilName = "AiTierFoil", PlateName = "AiTierPlate";
+    private const string FoilName = "AiTierFoil", OutlineName = "AiTierOutline";
 
-    // C keeps the game's own look. S is white because the rainbow shader multiplies it.
+    // C cards keep the game's own look. C relics get a black outline as thick as the others.
     private static readonly Dictionary<string, Color> Colors = new()
     {
-        ["S"] = Godot.Colors.White, ["A"] = new("ffbf3f"), ["B"] = new("a970ff"), ["D"] = new("6f5d4c"), ["F"] = new("4a3f38"),
+        ["S"] = Godot.Colors.White, ["A"] = new("ffbf3f"), ["B"] = new("a970ff"), ["C"] = new("14100c"), ["D"] = new("85592f"), ["F"] = new("7c7c82"),
     };
     // The banner can be gold or light blue, so names are brighter and have a dark outline.
     private static readonly Color NameOutline = new("14100c");
     private static readonly Dictionary<string, Color> Names = new()
     {
-        ["S"] = Godot.Colors.White, ["A"] = new("ffdf6b"), ["B"] = new("d9a8ff"), ["D"] = new("cfc8bd"), ["F"] = new("a39a8f"),
+        ["S"] = Godot.Colors.White, ["A"] = new("ffdf6b"), ["B"] = new("d9a8ff"), ["D"] = new("dcbf8c"), ["F"] = new("a0a0a0"),
     };
 
-    // For names and relic plates. Multiplying leaves the dark outline dark.
+    // Multiplying leaves the dark outline of the name dark.
     private static readonly ShaderMaterial Rainbow = Material("""
         shader_type canvas_item;
-        uniform float width = 260.0;
         uniform float motion = 1.0;
         varying float x;
         void vertex() { x = VERTEX.x; }
         void fragment() {
-            vec3 hue = 0.62 + 0.38 * cos(6.28318 * (x / width - TIME * 0.18 * motion + vec3(0.0, 0.33, 0.67)));
+            vec3 hue = 0.62 + 0.38 * cos(6.28318 * (x / 260.0 - TIME * 0.18 * motion + vec3(0.0, 0.33, 0.67)));
             COLOR.rgb *= hue * 1.25;
         }
         """);
 
-    private static readonly ShaderMaterial RainbowPlate = PlateMaterial();
+    // Fills the shape of a relic with one color, or with the rainbow for S.
+    private static readonly ShaderMaterial Shape = ShapeMaterial(0f), RainbowShape = ShapeMaterial(1f);
+
+    // Every part of an F card wears away in the same spots, so "place" is the pixel's position from the card's center. Below zero the paper is gone.
+    private const string Wear = """
+        uniform vec4 part;
+        varying vec2 place;
+        const vec3 HOLES[5] = { vec3(112.0, -98.0, 5.0), vec3(-122.0, -38.0, 4.0), vec3(129.0, 92.0, 3.5), vec3(-127.0, 138.0, 5.0), vec3(38.0, -52.0, 3.5) };
+        float spot(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float noise(vec2 p) {
+            vec2 cell = floor(p), f = smoothstep(0.0, 1.0, fract(p));
+            return mix(mix(spot(cell), spot(cell + vec2(1.0, 0.0)), f.x), mix(spot(cell + vec2(0.0, 1.0)), spot(cell + 1.0), f.x), f.y);
+        }
+        float from_edge() {
+            vec2 corner = abs(place) - vec2(150.0, 211.0) + 30.0;
+            return 30.0 - length(max(corner, 0.0)) - min(max(corner.x, corner.y), 0.0);
+        }
+        float paper_left() {
+            float left = from_edge() - 1.0 - 3.0 * noise(place / 7.0) - 9.0 * smoothstep(0.6, 0.95, noise(place / 17.0 + 4.0));
+            for (int i = 0; i < 5; i++) left = min(left, length(place - HOLES[i].xy) - HOLES[i].z + 3.0 * (noise(place / 3.0) - 0.5));
+            return left;
+        }
+
+        """;
+    private const string WearPlace = " place = VERTEX * part.zw + part.xy; ";
+    private const string WearCut = """
+            float left = paper_left();
+            float flakes = 0.6 * noise(place / 9.0 + 2.0) + 0.4 * noise(place / 3.0);
+            float peeled = smoothstep(0.0, 0.05, flakes - 0.6 - 0.4 * smoothstep(3.0, 24.0, from_edge()));
+            float bare = max(0.55 * peeled, 0.8 - 0.8 * smoothstep(0.8, 2.6, left));
+            COLOR.rgb = mix(COLOR.rgb, vec3(0.66, 0.64, 0.58), bare);
+            COLOR.a *= smoothstep(-0.7, 0.7, left);
+
+        """;
 
     private static readonly Shader Foil = new()
     {
@@ -134,20 +169,22 @@ public static class Look
 
     private static readonly Dictionary<string, ShaderMaterial> Foils = new()
     {
-        ["S"] = FoilMaterial("S", 0.6f, 1f, 1f), ["A"] = FoilMaterial("A", 0.75f, 0f, 1f), ["B"] = FoilMaterial("B", 0.5f, 0f, 0f), ["F"] = Scratches(),
+        ["S"] = FoilMaterial("S", 0.6f, 1f, 1f), ["A"] = FoilMaterial("A", 0.75f, 0f, 1f), ["B"] = FoilMaterial("B", 0.5f, 0f, 0f), 
     };
-    private static readonly ShaderMaterial Faded = Fade(0.55f, 0.85f), Worn = Fade(1f, 0.62f);
+    private static readonly ShaderMaterial Faded = Fade(0.92f, new Color(1.08f, 0.88f, 0.6f)), Worn = Fade(1f, new Color(0.6f, 0.6f, 0.62f)), Ragged = Fade(1f, new Color(0.66f, 0.66f, 0.68f), true), WornRelic = Fade(1f, new Color(0.92f, 0.92f, 0.95f));
+    private static readonly Dictionary<(Material, StringName), ShaderMaterial?> WornParts = [];
+    private static readonly Dictionary<Material, Material> WholeParts = [];
+    private static readonly Dictionary<(Shader, string), Shader> Toned = [];
+    private static readonly Dictionary<Shader, Shader> Untoned = [];
     private static readonly StringName Dressed = "AiTierDressed", FullArt = "AiTierFullArt", Fixed = "AiTierFixed";
 
     public static void SetMotion(bool on)
     {
         Rainbow.SetShaderParameter("motion", on ? 1f : 0f);
-        RainbowPlate.SetShaderParameter("motion", on ? 1f : 0f);
+        RainbowShape.SetShaderParameter("motion", on ? 1f : 0f);
         Foils["S"].SetShaderParameter("motion", on ? 1f : 0f);
         Foils["A"].SetShaderParameter("motion", on ? 1f : 0f);
     }
-
-    private static readonly Dictionary<string, StyleBoxFlat> Plates = Colors.ToDictionary(color => color.Key, color => Plate(color.Key, color.Value));
 
     /// <summary>The settings preview shows a set tier, whatever the current run is.</summary>
     public static void FixTier(NCard card, string tier) => card.SetMeta(Fixed, tier);
@@ -168,11 +205,18 @@ public static class Look
         face.Title.AddThemeColorOverride("font_outline_color", NameOutline);
         foreach (var portrait in new[] { face.Portrait, face.AncientPortrait })
         {
-            SetFoil(portrait, tier is "D" or "F" || Settings.Foil ? tier : null);
-            SetFade(portrait, tier);
+            SetFoil(portrait, Settings.Foil ? tier : null);
+            SetFade(portrait, tier == "D" ? Faded : tier != "F" ? null : portrait == face.Portrait ? Ragged : Worn);
         }
         if (tier is "D" or "F")
-            face.Frame.SelfModulate = face.Banner.SelfModulate = face.PortraitBorder.SelfModulate = tier == "D" ? new Color(0.86f, 0.83f, 0.8f) : new Color(0.68f, 0.64f, 0.6f);
+            face.Frame.SelfModulate = face.Banner.SelfModulate = face.PortraitBorder.SelfModulate = tier == "D" ? new Color(0.85f, 0.77f, 0.64f) : new Color(0.62f, 0.62f, 0.62f);
+
+        if (tier == "F")
+        {
+            Ragged.SetShaderParameter("part", PlaceInCard(card, face.Portrait));
+            WearOut(card, face.Frame);
+            WearOut(card, face.PortraitBorder);
+        }
 
         if (tier == "S" && Settings.FullArt) SetFullArt(card, face, card.Model!);
         else if (card.HasMeta(FullArt)) UnsetFullArt(card, face);
@@ -190,6 +234,8 @@ public static class Look
             SetFade(portrait, null);
         }
         face.Frame.SelfModulate = face.Banner.SelfModulate = face.PortraitBorder.SelfModulate = Godot.Colors.White;
+        Mend(face.Frame);
+        Mend(face.PortraitBorder);
         if (card.HasMeta(FullArt)) UnsetFullArt(card, face);
     }
 
@@ -223,10 +269,59 @@ public static class Look
         face.AncientPortrait.Visible = face.AncientBorder.Visible = face.AncientTextBg.Visible = face.AncientBanner.Visible = full;
     }
 
-    private static void SetFade(TextureRect portrait, string? tier)
+    private static void SetFade(TextureRect portrait, ShaderMaterial? fade)
     {
-        var fade = tier == "D" ? Faded : tier == "F" ? Worn : null;
-        if (portrait.Material == null || portrait.Material == Faded || portrait.Material == Worn) portrait.Material = fade;
+        if (portrait.Material == null || portrait.Material == Faded || portrait.Material == Worn || portrait.Material == Ragged) portrait.Material = fade;
+    }
+
+    /// <summary>Wears down one part of the card. The game shares its materials between cards, so worn parts get a copy.</summary>
+    private static void WearOut(NCard card, TextureRect part)
+    {
+        if (part.Material is not ShaderMaterial whole || WholeParts.ContainsKey(whole)) return;
+        if (!WornParts.TryGetValue((whole, part.Name), out var worn))
+        {
+            string? code = Extend(whole.Shader.Code, Wear, WearCut, WearPlace);
+            if (code != null)
+            {
+                worn = (ShaderMaterial)whole.Duplicate();
+                worn.Shader = new Shader { Code = code };
+                worn.SetShaderParameter("part", PlaceInCard(card, part));
+                WholeParts[worn] = whole;
+            }
+            WornParts[(whole, part.Name)] = worn;
+        }
+        if (worn != null) part.Material = worn;
+    }
+
+    private static void Mend(TextureRect part)
+    {
+        if (part.Material is { } material && WholeParts.TryGetValue(material, out var whole)) part.Material = whole;
+    }
+
+    private static Vector4 PlaceInCard(NCard card, CanvasItem part)
+    {
+        var place = part.GetTransform();
+        for (var parent = part.GetParent(); parent != card; parent = parent.GetParent())
+            if (parent is CanvasItem item) place = item.GetTransform() * place;
+        return new Vector4(place.Origin.X, place.Origin.Y, place.Scale.X, place.Scale.Y);
+    }
+
+    /// <summary>Adds lines to a game shader, so its own effects keep working.</summary>
+    private static string? Extend(string code, string helpers, string fragment, string vertex = "")
+    {
+        int start = code.IndexOf("void fragment()", StringComparison.Ordinal);
+        if (start < 0) return null;
+        int end = code.IndexOf('{', start);
+        for (int depth = 0; end < code.Length; end++)
+        {
+            if (code[end] == '{') depth++;
+            else if (code[end] == '}' && --depth == 0) break;
+        }
+        code = code[..start] + code[start..end] + fragment + code[end..];
+        int place = code.IndexOf("void vertex()", StringComparison.Ordinal);
+        if (place >= 0) code = code.Insert(code.IndexOf('{', place) + 1, vertex);
+        else if (vertex.Length > 0) helpers += $"void vertex() {{{vertex}}}\n";
+        return code.Insert(code.IndexOf(';', code.IndexOf("shader_type", StringComparison.Ordinal)) + 1, "\n" + helpers);
     }
 
     private static void SetFoil(TextureRect portrait, string? tier)
@@ -244,79 +339,101 @@ public static class Look
         foil.Material = material;
     }
 
-    /// <param name="back">The relic image drawn furthest back. The plate goes behind it.</param>
-    public static void Plate(Control back, RelicModel? relic) => Plate(back, relic == null ? null : Tiers.Of(relic));
+    /// <param name="back">The relic image drawn furthest back. The outline goes behind it.</param>
+    public static void DressRelic(TextureRect back, TextureRect icon, RelicModel? relic) => DressRelic(back, icon, relic == null ? null : Tiers.Of(relic) ?? "C");
 
-    public static void Plate(Control back, string? tier)
+    public static void DressRelic(TextureRect back, TextureRect icon, string? tier)
     {
-        if (tier == "C" || !Settings.ShowRelics) tier = null;
-        var plate = back.GetNodeOrNull<Panel>(PlateName);
-        if (plate == null)
+        if (!Settings.ShowRelics) tier = null;
+        SetTone(icon, Settings.WornLowTiers && tier is "D" or "F" ? tier : null);
+        var outline = back.GetNodeOrNull<Control>(OutlineName);
+        if (outline == null)
         {
             if (tier == null) return;
-            plate = new Panel { Name = PlateName, MouseFilter = Control.MouseFilterEnum.Ignore, ShowBehindParent = true };
-            plate.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-            back.AddChild(plate);
+            outline = new Control { Name = OutlineName, MouseFilter = Control.MouseFilterEnum.Ignore, ShowBehindParent = true };
+            outline.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            outline.Draw += () => DrawOutline(outline, back.Texture);
+            back.AddChild(outline);
         }
-        plate.Visible = tier != null;
-        plate.Material = tier == "S" ? RainbowPlate : null;
-        if (tier != null) plate.AddThemeStyleboxOverride("panel", Plates[tier]);
+        outline.Visible = tier != null;
+        if (tier == null) return;
+        outline.SetMeta(Dressed, tier);
+        outline.Material = tier == "S" ? RainbowShape : Shape;
+        outline.QueueRedraw();
     }
 
-    private static StyleBoxFlat Plate(string tier, Color color)
+    // The game's relic shader also shows used and pulsing relics, so the color change is added to it.
+    private static void SetTone(TextureRect icon, string? tier)
     {
-        var box = new StyleBoxFlat { BgColor = new Color(color.Darkened(0.55f), 0.8f), BorderColor = color, AntiAliasing = true };
-        box.SetCornerRadiusAll(12);
-        box.SetBorderWidthAll(tier == "F" ? 1 : 3);
+        if (icon.Material is ShaderMaterial material && material != Faded && material != WornRelic)
+        {
+            var plain = Untoned.GetValueOrDefault(material.Shader, material.Shader);
+            var wanted = plain;
+            if (tier != null && !Toned.TryGetValue((plain, tier), out wanted!))
+            {
+                string tone = tier == "D" ? "vec3(1.08, 0.88, 0.6)" : "vec3(0.92, 0.92, 0.95)";
+                string? code = Extend(plain.Code, "", $"    COLOR.rgb = mix(COLOR.rgb, vec3(dot(COLOR.rgb, vec3(0.299, 0.587, 0.114))), {(tier == "D" ? "0.92" : "1.0")}) * {tone};\n");
+                Toned[(plain, tier)] = wanted = code == null ? plain : new Shader { Code = code };
+                Untoned[wanted] = plain;
+            }
+            if (material.Shader != wanted) material.Shader = wanted;
+        }
+        else icon.Material = tier == null ? null : tier == "D" ? Faded : WornRelic;
+    }
+
+    /// <summary>Draws the relic's shape in a ring of small offsets, so the color follows its edge.</summary>
+    private static void DrawOutline(Control outline, Texture2D? texture)
+    {
+        if (texture == null) return;
+        string tier = outline.GetMeta(Dressed).AsString();
+        Vector2 size = texture.GetSize() * Math.Min(outline.Size.X / texture.GetWidth(), outline.Size.Y / texture.GetHeight());
+        void Ring(float reach, float alpha)
+        {
+            for (int i = 0; i < 16; i++)
+                outline.DrawTextureRect(texture, new Rect2((outline.Size - size) / 2 + Vector2.FromAngle(i * Mathf.Tau / 16) * reach * size.X, size), false, new Color(Colors[tier], alpha));
+        }
         if (tier is "S" or "A")
         {
-            box.ShadowColor = new Color(color, 0.55f);
-            box.ShadowSize = 7;
+            Ring(0.11f, 0.05f);
+            Ring(0.08f, 0.08f);
         }
-        return box;
+        Ring(0.045f, 1f);
     }
 
-    private static ShaderMaterial Fade(float gray, float light)
+    private static ShaderMaterial Fade(float gray, Color tone, bool ragged = false)
     {
-        var material = Material("""
+        const string code = """
             shader_type canvas_item;
             uniform float gray;
-            uniform float light;
+            uniform vec3 tone;
             void fragment() {
                 float luma = dot(COLOR.rgb, vec3(0.299, 0.587, 0.114));
-                COLOR.rgb = mix(COLOR.rgb, luma * vec3(1.0, 0.94, 0.84), gray) * light;
+                COLOR.rgb = mix(COLOR.rgb, vec3(luma), gray) * tone;
             }
-            """);
+            """;
+        var material = Material(ragged ? Extend(code, Wear, WearCut, WearPlace)! : code);
         material.SetShaderParameter("gray", gray);
-        material.SetShaderParameter("light", light);
+        material.SetShaderParameter("tone", new Vector3(tone.R, tone.G, tone.B));
         return material;
     }
 
-    private static ShaderMaterial Scratches() => Material("""
-        shader_type canvas_item;
-        float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
-        void fragment() {
-            float mark = 0.0;
-            for (float i = 1.0; i < 10.0; i += 1.0) {
-                vec2 start = vec2(hash(i), hash(i + 20.0));
-                float angle = mix(0.5, 1.3, hash(i + 40.0));
-                vec2 along = vec2(cos(angle), sin(angle));
-                vec2 at = UV - start;
-                float reach = clamp(dot(at, along), 0.0, 0.15 + 0.35 * hash(i + 60.0));
-                mark = max(mark, 1.0 - smoothstep(0.001, 0.006, length(at - along * reach)));
-            }
-            vec2 edge = min(UV, 1.0 - UV);
-            float grime = 1.0 - smoothstep(0.0, 0.28, min(edge.x, edge.y));
-            COLOR = mix(vec4(0.12, 0.09, 0.06, grime * 0.6), vec4(0.85, 0.8, 0.72, 0.5), mark);
-        }
-        """);
-
     private static ShaderMaterial Material(string code) => new() { Shader = new Shader { Code = code } };
 
-    private static ShaderMaterial PlateMaterial()
+    private static ShaderMaterial ShapeMaterial(float rainbow)
     {
-        var material = (ShaderMaterial)Rainbow.Duplicate();
-        material.SetShaderParameter("width", 90f);
+        var material = Material("""
+            shader_type canvas_item;
+            uniform float rainbow;
+            uniform float motion = 1.0;
+            varying float x;
+            varying vec4 tint;
+            void vertex() { x = VERTEX.x; tint = COLOR; }
+            void fragment() {
+                vec3 hue = 0.62 + 0.38 * cos(6.28318 * (x / 90.0 - TIME * 0.18 * motion + vec3(0.0, 0.33, 0.67)));
+                COLOR = vec4(mix(tint.rgb, hue * 1.25, rainbow), texture(TEXTURE, UV).a * tint.a);
+            }
+            """);
+        material.SetShaderParameter("rainbow", rainbow);
         return material;
     }
 
@@ -366,8 +483,8 @@ public static class RelicPatch
     public static void Postfix(NRelic __instance, RelicModel? ____model)
     {
         if (!__instance.IsNodeReady()) return;
-        Control back = __instance.Outline.Visible ? __instance.Outline : __instance.Icon;
-        Look.Plate(back, ____model);
+        TextureRect back = __instance.Outline.Visible ? __instance.Outline : __instance.Icon;
+        Look.DressRelic(back, __instance.Icon, ____model);
     }
 }
 
@@ -376,12 +493,12 @@ public static class EventOptionPatch
 {
     public static void Postfix(NEventOptionButton __instance)
     {
-        if (__instance.Option.Relic is { } relic && __instance.GetNodeOrNull<Control>("%RelicIcon") is { } icon) Look.Plate(icon, relic);
+        if (__instance.Option.Relic is { } relic && __instance.GetNodeOrNull<TextureRect>("%RelicIcon") is { } icon) Look.DressRelic(icon, icon, relic);
     }
 }
 
 [HarmonyPatch(typeof(RelicReward), nameof(RelicReward.CreateIcon))]
 public static class RelicRewardPatch
 {
-    public static void Postfix(TextureRect __result, RelicModel? ____relic) => Look.Plate(__result, ____relic);
+    public static void Postfix(TextureRect __result, RelicModel? ____relic) => Look.DressRelic(__result, __result, ____relic);
 }

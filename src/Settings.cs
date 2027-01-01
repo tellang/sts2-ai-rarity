@@ -108,7 +108,7 @@ public sealed class Preview
         foreach (var (card, relic, tier) in _shown)
         {
             card.UpdateVisuals(PileType.None, CardPreviewMode.Normal);
-            Look.Plate(relic, tier);
+            Look.DressRelic(relic, relic, tier);
         }
     }
 
@@ -144,10 +144,10 @@ public static class SettingsText
     [
         ["AI Rarity", "%: how often the AI takes the card when offered. Most relics use player stats.", "Show on", "Card effects"],
         ["SHOW_CARDS", "Cards", "Rewards, shop, deck, hand and compendium."],
-        ["SHOW_RELICS", "Relics", "Colors the plate behind the icon."],
+        ["SHOW_RELICS", "Relics", "Outlines the icon in its tier color."],
         ["FULL_ART", "Full art (S)", "Removes the frame and fills the card with its art."],
         ["FOIL", "Foil (S, A, B)", "Shine over the art. The name keeps its color when this is off."],
-        ["WORN_LOW_TIERS", "Faded (D, F)", "D loses color. F turns gray with scratches."],
+        ["WORN_LOW_TIERS", "Faded (D, F)", "D yellows like an old photo. F turns black and white, and F cards look worn out."],
         ["MOTION", "Animation", "When off, foil and rainbow colors stay still."],
     ];
 
@@ -155,10 +155,10 @@ public static class SettingsText
     [
         ["AI 레어도", "%는 카드가 나왔을 때 AI가 고른 비율. 고대 유물 외에는 플레이어 통계 기준", "표시", "카드 효과"],
         ["SHOW_CARDS", "카드", "보상, 상점, 덱, 손패, 도감에 모두 적용"],
-        ["SHOW_RELICS", "유물", "아이콘 뒤에 등급 색 표시"],
+        ["SHOW_RELICS", "유물", "아이콘 테두리에 등급 색 표시"],
         ["FULL_ART", "전체 일러스트 (S)", "틀 없이 일러스트로 카드를 채움"],
         ["FOIL", "광택 (S, A, B)", "일러스트 위에 광택 추가. 꺼도 이름 색은 유지"],
-        ["WORN_LOW_TIERS", "빛바램 (D, F)", "D는 흐린 색, F는 흑백에 긁힌 자국"],
+        ["WORN_LOW_TIERS", "빛바램 (D, F)", "D는 누렇게 바랜 색, F는 흑백. F 카드는 가장자리가 해진 모습"],
         ["MOTION", "움직임", "끄면 광택과 무지개색이 멈춤"],
     ];
 
@@ -166,10 +166,10 @@ public static class SettingsText
     [
         ["AI 稀有度", "百分比为卡牌出现时 AI 的选取率；除先古遗物外，遗物评级来自玩家数据", "显示", "卡牌效果"],
         ["SHOW_CARDS", "卡牌", "奖励、商店、牌组、手牌和图鉴中都会显示"],
-        ["SHOW_RELICS", "遗物", "在图标后面显示评级颜色"],
+        ["SHOW_RELICS", "遗物", "用评级颜色给图标描边"],
         ["FULL_ART", "全图卡面（S）", "去掉边框，卡图铺满整张卡"],
         ["FOIL", "闪卡（S、A、B）", "给卡图加上闪光，关闭后卡名颜色不变"],
-        ["WORN_LOW_TIERS", "褪色（D、F）", "D 级颜色变淡，F 级变成黑白并带划痕"],
+        ["WORN_LOW_TIERS", "褪色（D、F）", "D 级像旧照片一样泛黄，F 级变成黑白，F 级卡牌边缘还会磨损"],
         ["MOTION", "动态效果", "关闭后闪光和彩虹色保持静止"],
     ];
 }

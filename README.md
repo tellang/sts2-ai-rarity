@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
 
-The more often an AI picks a card, the rarer this mod makes it look. Relics get a tier color too.
+The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color.
 
 ![Cards that become S when upgraded](docs/upgrade.gif)
 
@@ -16,7 +16,7 @@ I wanted to know what the AI rates highly without looking up stats at every card
 
 ## Tiers
 
-![Cards from S to F](workshop/previews/04-tiers.jpg)
+![Cards from S to F](docs/tiers.jpg)
 
 | Tier | AI pick rate | Card |
 | --- | --- | --- |
@@ -24,8 +24,8 @@ I wanted to know what the AI rates highly without looking up stats at every card
 | A | 50% or more | Gold name, gold foil |
 | B | 30% or more | Purple name, light foil |
 | C | 15% or more | Unchanged |
-| D | 5% or more | Faded color |
-| F | Under 5% | Gray and scratched |
+| D | 5% or more | Yellowed, like an old photo |
+| F | Under 5% | Black and white, worn edges |
 
 The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
 
@@ -50,13 +50,13 @@ Player numbers are Ascension 10 stats from [Spire Codex](https://spire-codex.com
 
 ## Relics
 
-![Relic tier colors](workshop/previews/06-relics.jpg)
+![Relic tier colors](workshop/previews/05-relics.jpg)
 
-The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates.
+The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates. D relics turn yellow and F relics turn black and white. Starting relics have no tier.
 
 ## Settings
 
-![Settings screen](workshop/previews/08-settings.jpg)
+![Settings screen](workshop/previews/07-settings.jpg)
 
 Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or relics, and switch full art, foil, fading and animation one by one. The settings are in English, Korean and Simplified Chinese.
 
