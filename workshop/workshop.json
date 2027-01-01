@@ -1,6 +1,6 @@
 {
   "title": "AI Rarity (Card & Relic Tiers)",
-  "visibility": "private",
+  "visibility": "public",
   "changeNote": "First release.",
   "tags": [],
   "dependencies": [
