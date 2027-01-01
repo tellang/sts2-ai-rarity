@@ -22,6 +22,9 @@
 
 已测试可同时使用：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
 
+[h2]调整 S 级卡图位置[/h2]
+S 级卡牌会截取卡图中间的部分来铺满卡面。如果人物被截掉，请在卡牌放大界面点击“调整卡图”。拖动可以移动卡图，滚轮或滑块最多放大到 2 倍。每张牌的位置单独保存，点击“还原”即可清除。
+
 [h2]卡牌升级[/h2]
 [img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
 如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。

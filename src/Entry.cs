@@ -14,6 +14,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Events;
 using MegaCrit.Sts2.Core.Nodes.Relics;
+using MegaCrit.Sts2.Core.Nodes.Screens.RelicCollection;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -66,8 +67,9 @@ public static class Tiers
         // Nobody picks a starting relic.
         if (relic.Rarity == RelicRarity.Starter) return null;
         string id = relic.Id.Entry;
-        if (Character() is { } character && Table.Relics.TryGetValue(character, out var relics)) return relics.GetValueOrDefault(id);
-        return Table.Relics.Values.Select(all => all.GetValueOrDefault(id)).FirstOrDefault(tier => tier != null);
+        // A relic with no record for this character uses another character's.
+        if (Character() is { } character && Table.Relics.TryGetValue(character, out var relics) && relics.TryGetValue(id, out string? tier)) return tier;
+        return Table.Relics.Values.Select(all => all.GetValueOrDefault(id)).FirstOrDefault(other => other != null);
     }
 
     private static RunState? Run() => RunManager.Instance is { IsInProgress: true } manager ? manager.DebugOnlyGetState() : null;
@@ -172,11 +174,10 @@ public static class Look
         ["S"] = FoilMaterial("S", 0.6f, 1f, 1f), ["A"] = FoilMaterial("A", 0.75f, 0f, 1f), ["B"] = FoilMaterial("B", 0.5f, 0f, 0f), 
     };
     private static readonly ShaderMaterial Faded = Fade(0.92f, new Color(1.08f, 0.88f, 0.6f)), Worn = Fade(1f, new Color(0.6f, 0.6f, 0.62f)), Ragged = Fade(1f, new Color(0.66f, 0.66f, 0.68f), true), WornRelic = Fade(1f, new Color(0.92f, 0.92f, 0.95f));
-    private static readonly Dictionary<(Material, StringName), ShaderMaterial?> WornParts = [];
-    private static readonly Dictionary<Material, Material> WholeParts = [];
+    private static readonly Dictionary<(ulong, StringName), ShaderMaterial?> WornParts = [];
     private static readonly Dictionary<(Shader, string), Shader> Toned = [];
     private static readonly Dictionary<Shader, Shader> Untoned = [];
-    private static readonly StringName Dressed = "AiTierDressed", FullArt = "AiTierFullArt", Fixed = "AiTierFixed";
+    private static readonly StringName Dressed = "AiTierDressed", FullArt = "AiTierFullArt", Fixed = "AiTierFixed", Whole = "AiTierWhole";
 
     public static void SetMotion(bool on)
     {
@@ -226,7 +227,7 @@ public static class Look
     public static void Undress(NCard card, Face face)
     {
         if (!card.HasMeta(Dressed)) return;
-        card.RemoveMeta(Dressed);
+        if (card.HasMeta(FullArt)) UnsetFullArt(card, face);
         if (face.Title.Material == Rainbow) face.Title.Material = null;
         foreach (var portrait in new[] { face.Portrait, face.AncientPortrait })
         {
@@ -236,22 +237,23 @@ public static class Look
         face.Frame.SelfModulate = face.Banner.SelfModulate = face.PortraitBorder.SelfModulate = Godot.Colors.White;
         Mend(face.Frame);
         Mend(face.PortraitBorder);
-        if (card.HasMeta(FullArt)) UnsetFullArt(card, face);
+        card.RemoveMeta(Dressed);
     }
 
     /// <summary>Uses the Ancient card layout, whose parts are already in every card node, hidden.</summary>
     private static void SetFullArt(NCard card, Face face, CardModel model)
     {
         // Leave cards that already have full art: Ancient cards and other art mods.
-        if (model.Rarity == CardRarity.Ancient || (face.AncientPortrait.Visible && !card.HasMeta(FullArt))) return;
+        if (model.Rarity == CardRarity.Ancient || (!card.HasMeta(FullArt) && (face.AncientPortrait.Visible || !face.Frame.Visible))) return;
         card.SetMeta(FullArt, true);
+        card.AddToGroup(FullArt);
         ShowFullArt(face, true);
         face.AncientBorder.Texture = model.AncientBorder;
         // CardModel.AncientTextBg throws for cards that are not Ancient.
         string type = model.Type is CardType.Attack or CardType.Power ? model.Type.ToString().ToLowerInvariant() : "skill";
         face.AncientTextBg.Texture = ResourceLoader.Load<Texture2D>($"res://images/atlases/compressed_atlas.sprites/ancient_text_bg_{type}.tres");
-        face.AncientPortrait.Texture = face.Portrait.Texture;
         face.AncientPortrait.StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered;
+        Fit(card);
         // This mask rounds the corners of the art.
         face.Art.Material = PreloadManager.Cache.GetMaterial("res://scenes/cards/card_canvas_group_mask_material.tres");
     }
@@ -259,9 +261,48 @@ public static class Look
     private static void UnsetFullArt(NCard card, Face face)
     {
         card.RemoveMeta(FullArt);
+        card.RemoveFromGroup(FullArt);
         ShowFullArt(face, false);
+        face.AncientPortrait.StretchMode = TextureRect.StretchModeEnum.Scale;
         face.Art.Material = null;
     }
+
+    public static bool HasFullArt(NCard card) => card.HasMeta(FullArt);
+
+    public static void KeepLayout(NCard card, Face face)
+    {
+        if (card.HasMeta(FullArt)) ShowFullArt(face, true);
+        if (!card.HasMeta(Dressed) || card.GetMeta(Dressed).AsString() != "F") return;
+        WearOut(card, face.Frame);
+        WearOut(card, face.PortraitBorder);
+    }
+
+    /// <summary>Uses the large art, unless another mod replaced the normal one.</summary>
+    public static void UseLargeArt(NCard card)
+    {
+        if (Art(card).Texture is AtlasTexture { Atlas: { } atlas } && atlas.ResourcePath.StartsWith("res://images/atlases/card_atlas", StringComparison.Ordinal)) Art(card).Texture = card.Model!.BigPortrait;
+        Fit(card);
+    }
+
+    public static Texture2D WholeArt(NCard card) => Art(card).Texture;
+
+    public static Vector2 ArtSize(NCard card) => WholeArt(card).GetSize();
+
+    public static Rect2 ArtPlace(NCard card) => card.GetGlobalTransform().AffineInverse() * FullPortrait(card).GetGlobalTransform() * new Rect2(Vector2.Zero, FullPortrait(card).Size);
+
+    public static void Fit(NCard card) => FullPortrait(card).Texture = Framing.Crop(card.Model!.Id.Entry, Art(card).Texture, FullPortrait(card).Size);
+
+    /// <summary>Shows a new placement on every copy of the card on screen.</summary>
+    public static void Refit(string id, SceneTree tree)
+    {
+        foreach (var card in tree.GetNodesInGroup(FullArt).OfType<NCard>())
+            if (card.Model?.Id.Entry == id) Fit(card);
+    }
+
+    // The normal portrait is hidden on a full-art card, and still holds the whole art.
+    private static TextureRect Art(NCard card) => card.GetNode<TextureRect>("%Portrait");
+
+    private static TextureRect FullPortrait(NCard card) => card.GetNode<TextureRect>("%AncientPortrait");
 
     private static void ShowFullArt(Face face, bool full)
     {
@@ -277,8 +318,9 @@ public static class Look
     /// <summary>Wears down one part of the card. The game shares its materials between cards, so worn parts get a copy.</summary>
     private static void WearOut(NCard card, TextureRect part)
     {
-        if (part.Material is not ShaderMaterial whole || WholeParts.ContainsKey(whole)) return;
-        if (!WornParts.TryGetValue((whole, part.Name), out var worn))
+        if (part.Material is not ShaderMaterial whole || whole.HasMeta(Whole)) return;
+        var key = (whole.GetInstanceId(), part.Name);
+        if (!WornParts.TryGetValue(key, out var worn))
         {
             string? code = Extend(whole.Shader.Code, Wear, WearCut, WearPlace);
             if (code != null)
@@ -286,16 +328,17 @@ public static class Look
                 worn = (ShaderMaterial)whole.Duplicate();
                 worn.Shader = new Shader { Code = code };
                 worn.SetShaderParameter("part", PlaceInCard(card, part));
-                WholeParts[worn] = whole;
+                // The game disposes its material objects when the room changes. Metadata keeps the material itself alive.
+                worn.SetMeta(Whole, whole);
             }
-            WornParts[(whole, part.Name)] = worn;
+            WornParts[key] = worn;
         }
         if (worn != null) part.Material = worn;
     }
 
     private static void Mend(TextureRect part)
     {
-        if (part.Material is { } material && WholeParts.TryGetValue(material, out var whole)) part.Material = whole;
+        if (part.Material is { } material && material.HasMeta(Whole)) part.Material = material.GetMeta(Whole).As<Material>();
     }
 
     private static Vector4 PlaceInCard(NCard card, CanvasItem part)
@@ -451,12 +494,25 @@ public static class Look
 [HarmonyPatch(typeof(NCard), nameof(NCard.UpdateVisuals))]
 public static class CardPatch
 {
-    [HarmonyPriority(Priority.Last)]
+    [HarmonyPriority(Priority.Last), HarmonyAfter("Gurio.SkinChanger")]
     public static void Postfix(NCard __instance, Label ____titleLabel, TextureRect ____portrait, TextureRect ____ancientPortrait, TextureRect ____frame, TextureRect ____banner,
         TextureRect ____portraitBorder, TextureRect ____ancientBorder, TextureRect ____ancientTextBg, Control ____ancientBanner, CanvasItem ____portraitCanvasGroup)
     {
-        if (__instance.IsNodeReady())
-            Look.Dress(__instance, new Face(____titleLabel, ____portrait, ____ancientPortrait, ____frame, ____banner, ____portraitBorder, ____ancientBorder, ____ancientTextBg, ____ancientBanner, ____portraitCanvasGroup));
+        if (!__instance.IsNodeReady()) return;
+        Look.Dress(__instance, new Face(____titleLabel, ____portrait, ____ancientPortrait, ____frame, ____banner, ____portraitBorder, ____ancientBorder, ____ancientTextBg, ____ancientBanner, ____portraitCanvasGroup));
+        FramingPatch.Redrawn(__instance);
+    }
+}
+
+// Skin Changer lays the card out again each time it moves to another part of the screen.
+[HarmonyPatch(typeof(NCard), nameof(NCard._EnterTree))]
+public static class CardMovePatch
+{
+    [HarmonyPriority(Priority.Last), HarmonyAfter("Gurio.SkinChanger")]
+    public static void Postfix(NCard __instance, Label ____titleLabel, TextureRect ____portrait, TextureRect ____ancientPortrait, TextureRect ____frame, TextureRect ____banner,
+        TextureRect ____portraitBorder, TextureRect ____ancientBorder, TextureRect ____ancientTextBg, Control ____ancientBanner, CanvasItem ____portraitCanvasGroup)
+    {
+        Look.KeepLayout(__instance, new Face(____titleLabel, ____portrait, ____ancientPortrait, ____frame, ____banner, ____portraitBorder, ____ancientBorder, ____ancientTextBg, ____ancientBanner, ____portraitCanvasGroup));
     }
 }
 
@@ -485,6 +541,16 @@ public static class RelicPatch
         if (!__instance.IsNodeReady()) return;
         TextureRect back = __instance.Outline.Visible ? __instance.Outline : __instance.Icon;
         Look.DressRelic(back, __instance.Icon, ____model);
+    }
+}
+
+// The compendium blacks out relics that were never seen, so their tier stays hidden too.
+[HarmonyPatch(typeof(NRelicCollectionEntry), nameof(NRelicCollectionEntry._Ready))]
+public static class UnseenRelicPatch
+{
+    public static void Postfix(NRelicCollectionEntry __instance, Control ____relicNode)
+    {
+        if (__instance.ModelVisibility == ModelVisibility.NotSeen && ____relicNode is NRelic relic) Look.DressRelic(relic.Outline, relic.Icon, tier: null);
     }
 }
 

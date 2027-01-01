@@ -35,6 +35,10 @@ If another mod changes a card's art, the effects go on top of the new art. All s
 
 Tested with: [Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680), [SilentCardAnimerRework](https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717), [IroncladFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290), [RegentFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411), [NecrobinderCardPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968), [Mechaneko Defect card art](https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269)
 
+## Adjusting S card art
+
+S cards show the middle of the art, cropped to the card. If that cuts off the character, open the card up close and press "Adjust art". Drag to move the art, and scroll or use the slider to zoom up to 2x. Each card keeps its own position, and "Reset" clears it.
+
 ## Upgrades
 
 When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
@@ -81,7 +85,7 @@ Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or
 
 Subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608). It is still waiting for approval, so until then:
 
-1. Download `AI-Rarity-1.1.0.zip` from [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) and unzip it.
+1. Download `AI-Rarity-1.2.0.zip` from [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) and unzip it.
 2. Close the game and copy the `AiTier` folder into the game's `mods` folder. On Windows, `install.bat` does this for you (its messages are in Korean).
 3. Subscribe to [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) if you don't have it.
 

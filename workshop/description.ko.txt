@@ -22,6 +22,9 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 
 같이 켜서 확인한 모드: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
 
+[h2]S 카드 그림 위치 조정[/h2]
+S 카드는 일러스트 가운데를 카드 크기에 맞춰 보여 줍니다. 인물이 잘리면 카드를 크게 보는 화면에서 "그림 위치 조정"을 누르세요. 끌어서 옮기고 휠이나 막대로 2배까지 확대할 수 있습니다. 위치는 카드마다 저장되고 "원래대로"를 누르면 지워집니다.
+
 [h2]카드 강화[/h2]
 [img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
 강화해서 S가 되는 카드는 그 순간 틀이 사라지고 일러스트가 카드를 채웁니다. 2막에서 악마의 형상은 A에서 S로, 버퍼는 B에서 S로 오릅니다. 모닥불에서 카드를 고르면 강화 전후 모습을 나란히 볼 수 있습니다.

@@ -1,7 +1,7 @@
 {
   "title": "AI Rarity (Card & Relic Tiers)",
   "visibility": "public",
-  "changeNote": "First release.",
+  "changeNote": "1.2.0: S card art can be moved and zoomed in the card close-up. Fixed cards that kept the look of another card after changing rooms. Relics with few records for your character now use another character's tier.",
   "tags": [],
   "dependencies": [
     3737335127

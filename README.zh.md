@@ -35,6 +35,10 @@
 
 已测试可同时使用：[Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680)、[SilentCardAnimerRework](https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717)、[IroncladFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290)、[RegentFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411)、[NecrobinderCardPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968)、[Mechaneko Defect card art](https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269)
 
+## 调整 S 级卡图位置
+
+S 级卡牌会截取卡图中间的部分来铺满卡面。如果人物被截掉，请在卡牌放大界面点击“调整卡图”。拖动可以移动卡图，滚轮或滑块最多放大到 2 倍。每张牌的位置单独保存，点击“还原”即可清除。
+
 ## 卡牌升级
 
 如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。
@@ -81,7 +85,7 @@ AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大�
 
 在[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)订阅即可。目前还在等待审核，审核通过前请这样安装：
 
-1. 从 [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) 下载 `AI-Rarity-1.1.0.zip` 并解压。
+1. 从 [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) 下载 `AI-Rarity-1.2.0.zip` 并解压。
 2. 关闭游戏，把 `AiTier` 文件夹复制到游戏的 `mods` 文件夹。Windows 上也可以运行 `install.bat` 自动完成（提示为韩文）。
 3. 如果没有 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)，请先订阅。
 

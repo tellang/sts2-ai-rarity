@@ -35,6 +35,10 @@ AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다
 
 같이 켜서 확인한 모드: [Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680), [SilentCardAnimerRework](https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717), [IroncladFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290), [RegentFemPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411), [NecrobinderCardPortraits](https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968), [Mechaneko Defect card art](https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269)
 
+## S 카드 그림 위치 조정
+
+S 카드는 일러스트 가운데를 카드 크기에 맞춰 보여 줍니다. 인물이 잘리면 카드를 크게 보는 화면에서 "그림 위치 조정"을 누르세요. 끌어서 옮기고 휠이나 막대로 2배까지 확대할 수 있습니다. 위치는 카드마다 저장되고 "원래대로"를 누르면 지워집니다.
+
 ## 카드 강화
 
 강화해서 S가 되는 카드는 그 순간 틀이 사라지고 일러스트가 카드를 채웁니다. 2막에서 악마의 형상은 A에서 S로, 버퍼는 B에서 S로 오릅니다. 모닥불에서 카드를 고르면 강화 전후 모습을 나란히 볼 수 있습니다.
@@ -81,7 +85,7 @@ AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수
 
 [창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)에서 구독하면 됩니다. 아직 승인 대기 중이라 승인 전에는 아래 방법으로 설치합니다.
 
-1. [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest)에서 `AI-Rarity-1.1.0.zip`을 받아 압축을 풉니다.
+1. [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest)에서 `AI-Rarity-1.2.0.zip`을 받아 압축을 풉니다.
 2. 게임을 끄고 `install.bat`을 실행합니다.
 3. [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)이 없으면 창작마당에서 구독합니다.
 
