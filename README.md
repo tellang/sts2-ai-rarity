@@ -79,7 +79,13 @@ Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or
 
 ## Install
 
-Until the Workshop page is public, build `AiTier.dll` and put it with `src/AiTier.json` in the game's `mods/AiTier` folder.
+Subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608). It is still waiting for approval, so until then:
+
+1. Download `AI-Rarity-1.1.0.zip` from [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) and unzip it.
+2. Close the game and copy the `AiTier` folder into the game's `mods` folder. On Windows, `install.bat` does this for you (its messages are in Korean).
+3. Subscribe to [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) if you don't have it.
+
+If you subscribe on the Workshop later, delete `mods/AiTier` first.
 
 ## Build
 

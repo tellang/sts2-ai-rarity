@@ -79,7 +79,13 @@ AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大�
 
 ## 安装
 
-创意工坊页面公开之前，请自行编译 `AiTier.dll`，和 `src/AiTier.json` 一起放进游戏的 `mods/AiTier` 文件夹。
+在[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)订阅即可。目前还在等待审核，审核通过前请这样安装：
+
+1. 从 [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) 下载 `AI-Rarity-1.1.0.zip` 并解压。
+2. 关闭游戏，把 `AiTier` 文件夹复制到游戏的 `mods` 文件夹。Windows 上也可以运行 `install.bat` 自动完成（提示为韩文）。
+3. 如果没有 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)，请先订阅。
+
+以后在创意工坊订阅时，请先删除 `mods/AiTier`。
 
 ## 编译
 

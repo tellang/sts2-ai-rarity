@@ -79,7 +79,13 @@ AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수
 
 ## 설치
 
-창작마당 공개 전에는 직접 빌드한 `AiTier.dll`과 `src/AiTier.json`을 게임의 `mods/AiTier` 폴더에 넣습니다.
+[창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)에서 구독하면 됩니다. 아직 승인 대기 중이라 승인 전에는 아래 방법으로 설치합니다.
+
+1. [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest)에서 `AI-Rarity-1.1.0.zip`을 받아 압축을 풉니다.
+2. 게임을 끄고 `install.bat`을 실행합니다.
+3. [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)이 없으면 창작마당에서 구독합니다.
+
+`AiTier` 폴더를 게임의 `mods` 폴더에 직접 넣어도 됩니다. 나중에 창작마당에서 구독할 때는 `mods/AiTier` 폴더를 먼저 지워 주세요.
 
 ## 빌드
 
