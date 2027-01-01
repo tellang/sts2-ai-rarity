@@ -1,0 +1,101 @@
+# AI 稀有度
+
+[한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
+
+AI 越常选的卡牌，看起来就越稀有。遗物也会显示评级颜色。
+
+![使用前、AI 选取率、使用后](workshop/previews/01-compare.jpg)
+
+## 制作初衷
+
+有个 AI 在进阶10的胜率是 92%，选牌却和玩家很不一样。岩石铠甲的选取率，玩家是 19%，AI 是 81%。精准正好相反，玩家 37%，AI 只有 1%。
+
+我想知道 AI 看重哪些牌，但每次选牌都去查数据太麻烦，所以把 AI 的选取率做成了卡牌的稀有度外观。
+
+## 评级外观
+
+![S 到 F 的卡牌外观](workshop/previews/03-tiers.jpg)
+
+| 评级 | AI 选取率 | 卡牌外观 |
+| --- | --- | --- |
+| S | 70% 及以上 | 无边框全图，彩虹闪光 |
+| A | 50% 及以上 | 金色卡名，金色闪光 |
+| B | 30% 及以上 | 紫色卡名，淡淡的闪光 |
+| C | 15% 及以上 | 保持原样 |
+| D | 5% 及以上 | 颜色变淡 |
+| F | 低于 5% | 黑白，带划痕 |
+
+模组不添加新卡图，只在卡牌现有的卡图上加效果。奖励、商店、牌组、手牌和图鉴里都会显示。
+
+## 评级依据
+
+![升级前后的评级](workshop/previews/04-upgrade.jpg)
+
+- 使用的 AI：[SpireNet v2.2](https://github.com/YuuLuo/spirenet)（作者 YuuLuo）
+- 对局：进阶10，每个角色 1,000 局，数据来自 [AI决策学习](https://github.com/zyf072/Spire2_AIAdvisor)（作者 zyf072）
+- 选取率：卡牌奖励中出现该牌时，AI 选它的比例
+- 分幕：三幕各有评级，同一张牌在不同幕里外观可能不同
+- 升级：玩家在火堆优先升级的牌，升级后评级提高一到两级
+- 无色牌：使用另一个 AI [AlphaDefect](https://github.com/hmty-CHEN/AlphaDefect-Public)（作者 hmty-CHEN）的选取率
+
+玩家数据是 [Spire Codex](https://spire-codex.com) 的进阶10统计。
+
+## 遗物评级
+
+![遗物评级颜色](workshop/previews/05-relics.jpg)
+
+AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大部分遗物使用 Spire Codex 的玩家数据。先古遗物是多选一，使用 AlphaDefect 的选取率。
+
+## 设置
+
+![设置界面](docs/settings-zhs.jpg)
+
+在游戏设置里打开“模组配置 (BaseLib)”。卡牌和遗物可以分别关闭，全图卡面、闪卡、褪色和动态效果也可以单独开关。设置界面支持简体中文、英文和韩文。
+
+## 版本要求
+
+- 游戏 0.115.0 或更高版本（目前为 public-beta 测试版）
+- [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 或更高版本
+
+## 说明
+
+- 评级是大量对局的平均结果，不会根据你当前的牌组推荐卡牌。
+- 其他模组添加的卡牌，以及出现不到 50 次的卡牌，会保持原样。
+- 只改变外观，不改动卡牌数值和游戏规则。
+
+## 安装
+
+创意工坊页面公开之前，请自行编译 `AiTier.dll`，和 `src/AiTier.json` 一起放进游戏的 `mods/AiTier` 文件夹。
+
+## 编译
+
+需要 .NET 9 SDK、游戏本体和 BaseLib。在 `src/local.props` 里填写游戏 DLL 和 `BaseLib.dll` 所在的文件夹。
+
+```xml
+<Project>
+  <PropertyGroup>
+    <GameData>C:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</GameData>
+    <BaseLib>C:\Steam\steamapps\workshop\content\2868840\3737335127</BaseLib>
+  </PropertyGroup>
+</Project>
+```
+
+```
+dotnet build src -c Release
+```
+
+## 更新评级表
+
+下载 [AlphaDefect-Public](https://github.com/hmty-CHEN/AlphaDefect-Public) 后运行下面的命令，会重新生成 `src/tiers.json`。
+
+```
+python3 tools/make_tiers.py <AlphaDefect-Public 文件夹>
+```
+
+## 反馈与 PR
+
+请在 [Issues](https://github.com/tellang/sts2-ai-rarity/issues) 里写明游戏版本和其他模组，并附上截图。欢迎提交 PR。
+
+## 许可证
+
+代码使用 [MIT 许可证](LICENSE)。数据来源和许可证见 [THIRD_PARTY.txt](THIRD_PARTY.txt)。《杀戮尖塔 2》归 Mega Crit 所有，本模组与 Mega Crit 无关。

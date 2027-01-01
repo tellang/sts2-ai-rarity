@@ -1,0 +1,51 @@
+AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에는 등급 색을 넣습니다.
+
+[h2]제작 의도[/h2]
+승천 10 승률이 92%인 AI는 사람과 다른 카드를 고릅니다. 돌 갑옷을 고른 비율은 플레이어가 19%, AI가 81%입니다. 정밀은 반대로 플레이어가 37%, AI가 1%입니다.
+
+AI가 어떤 카드를 높게 치는지 궁금해도, 카드를 고를 때마다 통계를 찾아보기는 번거롭습니다. 그래서 AI의 선택률을 레어도처럼 카드에 입혔습니다.
+
+[h2]등급별 모습[/h2]
+[table]
+[tr][th]등급[/th][th]AI 선택률[/th][th]카드 모습[/th][/tr]
+[tr][td]S[/td][td]70% 이상[/td][td]틀 없는 전체 일러스트, 무지개 광택[/td][/tr]
+[tr][td]A[/td][td]50% 이상[/td][td]금색 이름, 금빛 광택[/td][/tr]
+[tr][td]B[/td][td]30% 이상[/td][td]보라색 이름, 옅은 광택[/td][/tr]
+[tr][td]C[/td][td]15% 이상[/td][td]원래 모습[/td][/tr]
+[tr][td]D[/td][td]5% 이상[/td][td]흐린 색[/td][/tr]
+[tr][td]F[/td][td]5% 미만[/td][td]흑백, 긁힌 자국[/td][/tr]
+[/table]
+새 그림을 넣지 않고 카드에 있는 일러스트에 효과만 입힙니다. 보상, 상점, 덱, 손패, 도감에 모두 적용됩니다.
+
+[h2]등급 기준[/h2]
+[list]
+[*] 사용한 AI: [url=https://github.com/YuuLuo/spirenet]SpireNet v2.2[/url] (제작 YuuLuo)
+[*] 기록: 승천 10, 캐릭터당 1,000판. [url=https://github.com/zyf072/Spire2_AIAdvisor]AI Decision Tutor[/url](제작 zyf072)에 실린 통계
+[*] 선택률: 카드 보상에 나온 횟수 중 AI가 고른 비율
+[*] 막: 1막, 2막, 3막 등급이 따로 있어 같은 카드도 막마다 다르게 보임
+[*] 강화: 플레이어가 모닥불에서 먼저 강화하는 카드는 강화하면 등급이 1~2단계 상승
+[*] 무색 카드: 다른 AI인 [url=https://github.com/hmty-CHEN/AlphaDefect-Public]AlphaDefect[/url](제작 hmty-CHEN)의 선택률
+[/list]
+플레이어 수치는 [url=https://spire-codex.com]Spire Codex[/url]의 승천 10 통계입니다.
+
+[h2]유물 등급[/h2]
+AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수 없습니다. 그래서 대부분의 유물은 Spire Codex의 플레이어 통계를 따릅니다. 고대 유물은 여러 개 중 하나를 고르므로 AlphaDefect의 선택률을 씁니다.
+
+[h2]설정[/h2]
+게임 설정의 Mod Configuration (BaseLib)에서 바꿉니다. 카드와 유물 표시를 따로 끌 수 있고 전체 일러스트, 광택, 빛바램, 움직임도 하나씩 끌 수 있습니다. 한국어, 영어, 중국어(간체)를 지원합니다.
+
+[h2]필요한 버전[/h2]
+[list]
+[*] 게임 0.115.0 이상 (현재 public-beta)
+[*] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url] 3.4.10 이상
+[/list]
+
+[h2]참고 사항[/h2]
+[list]
+[*] 등급은 여러 판의 평균입니다. 지금 덱에 맞는 카드를 추천하지는 않습니다.
+[*] 다른 모드가 추가한 카드와 기록이 50번 미만인 카드는 원래 모습으로 나옵니다.
+[*] 겉모습만 바꾸며 카드 수치와 게임 규칙은 그대로입니다.
+[/list]
+
+[h2]소스 코드와 제보[/h2]
+[url=https://github.com/tellang/sts2-ai-rarity]GitHub[/url]에 소스 코드와 등급 데이터가 있습니다. 버그와 의견은 Issues에 남겨 주세요. PR도 받습니다.

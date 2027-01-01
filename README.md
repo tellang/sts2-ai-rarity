@@ -1,0 +1,101 @@
+# AI Rarity
+
+[한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
+
+The more often an AI picks a card, the rarer this mod makes it look. Relics get a tier color too.
+
+![Before, AI pick rate, after](workshop/previews/01-compare.jpg)
+
+## Why I made it
+
+An AI that wins 92% of its Ascension 10 runs drafts differently from people. Players take Stone Armor 19% of the time but the AI takes it 81% of the time. Accuracy goes the other way: 37% for players, 1% for the AI.
+
+I wanted to know what the AI rates highly without looking up stats at every card reward, so I put its pick rate on the card as if it were rarity.
+
+## Tiers
+
+![Cards from S to F](workshop/previews/03-tiers.jpg)
+
+| Tier | AI pick rate | Card |
+| --- | --- | --- |
+| S | 70% or more | Full art without a frame, rainbow foil |
+| A | 50% or more | Gold name, gold foil |
+| B | 30% or more | Purple name, light foil |
+| C | 15% or more | Unchanged |
+| D | 5% or more | Faded color |
+| F | Under 5% | Gray and scratched |
+
+The mod adds no new art. It puts effects on the art the card already has, in rewards, the shop, your deck, your hand and the compendium.
+
+## Where the tiers come from
+
+![Tiers before and after upgrading](workshop/previews/04-upgrade.jpg)
+
+- AI: [SpireNet v2.2](https://github.com/YuuLuo/spirenet) by YuuLuo
+- Runs: 1,000 per character at Ascension 10, from the stats in [AI Decision Tutor](https://github.com/zyf072/Spire2_AIAdvisor) by zyf072
+- Pick rate: how often the AI took the card when a card reward offered it
+- Acts: each act has its own tier, so a card can look different in Act 1 and Act 3
+- Upgrades: cards that players upgrade first at campfires go up one or two tiers when upgraded
+- Colorless cards: pick rates from another AI, [AlphaDefect](https://github.com/hmty-CHEN/AlphaDefect-Public) by hmty-CHEN
+
+Player numbers are Ascension 10 stats from [Spire Codex](https://spire-codex.com).
+
+## Relics
+
+![Relic tier colors](workshop/previews/05-relics.jpg)
+
+The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates.
+
+## Settings
+
+![Settings screen](workshop/previews/07-settings.jpg)
+
+Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or relics, and switch full art, foil, fading and animation one by one. The settings are in English, Korean and Simplified Chinese.
+
+## Requirements
+
+- Game version 0.115.0 or later (currently the public-beta branch)
+- [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 or later
+
+## Good to know
+
+- Tiers are averages over many runs. They do not look at your current deck.
+- Cards from other mods, and cards offered fewer than 50 times, keep their normal look.
+- Only the look changes. Card numbers and game rules stay the same.
+
+## Install
+
+Until the Workshop page is public, build `AiTier.dll` and put it with `src/AiTier.json` in the game's `mods/AiTier` folder.
+
+## Build
+
+You need the .NET 9 SDK, the game and BaseLib. Put the folders with the game DLLs and `BaseLib.dll` in `src/local.props`.
+
+```xml
+<Project>
+  <PropertyGroup>
+    <GameData>C:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</GameData>
+    <BaseLib>C:\Steam\steamapps\workshop\content\2868840\3737335127</BaseLib>
+  </PropertyGroup>
+</Project>
+```
+
+```
+dotnet build src -c Release
+```
+
+## Update the tier table
+
+Clone [AlphaDefect-Public](https://github.com/hmty-CHEN/AlphaDefect-Public), then run this to rebuild `src/tiers.json`.
+
+```
+python3 tools/make_tiers.py <AlphaDefect-Public folder>
+```
+
+## Issues and pull requests
+
+Report bugs in [Issues](https://github.com/tellang/sts2-ai-rarity/issues) with your game version, other mods and a screenshot. Pull requests are welcome.
+
+## License
+
+The code is under the [MIT license](LICENSE). Data sources and their licenses are in [THIRD_PARTY.txt](THIRD_PARTY.txt). Slay the Spire 2 belongs to Mega Crit, and this mod is not affiliated with them.

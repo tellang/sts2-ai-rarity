@@ -1,0 +1,10 @@
+bin/
+obj/
+__pycache__/
+.DS_Store
+src/local.props
+workshop/content/*.dll
+workshop/content/*.json
+workshop/content/*.txt
+workshop/mod_id.txt
+workshop/uploaded_content.txt

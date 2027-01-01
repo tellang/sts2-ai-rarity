@@ -1,0 +1,17 @@
+{
+  "id": "AiTier",
+  "name": "AI Rarity",
+  "author": "tellang",
+  "description": "Shows how often an AI picks each card, as if it were the card's rarity. Card tiers come from SpireNet v2.2 runs at Ascension 10 and change by act and upgrade.",
+  "version": "1.1.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [
+    {
+      "id": "BaseLib",
+      "min_version": "3.4.10"
+    }
+  ],
+  "affects_gameplay": false,
+  "min_game_version": "0.115.0"
+}
