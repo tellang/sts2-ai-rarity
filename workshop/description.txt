@@ -1,4 +1,12 @@
-The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
+The more often an AI picks a card, the rarer this mod makes it look. The same card can change tier from act to act. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
+
+[h2]Tiers by act[/h2]
+[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/acts-eng.gif[/img]
+The AI drafts differently in each act. It takes Second Wind 4% of the time in Act 1 and 52% in Act 3, while Unrelenting drops from 77% to 21%. When you reach the next act, your cards change to match. 282 of the 480 character cards have a different tier in at least one act.
+
+[h2]Upgrades[/h2]
+[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
+When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
 
 [h2]Why I made it[/h2]
 An AI that wins 92% of its Ascension 10 runs drafts differently from people. Players take Stone Armor 19% of the time but the AI takes it 81% of the time. Accuracy goes the other way: 37% for players, 1% for the AI.
@@ -23,18 +31,15 @@ If another mod changes a card's art, the effects go on top of the new art. All s
 Tested with: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
 
 [h2]Adjusting S card art[/h2]
+[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/adjust-eng.gif[/img]
 S cards show the middle of the art, cropped to the card. If that cuts off the character, open the card up close and press "Adjust art". Drag to move the art, and scroll or use the slider to zoom up to 2x. Each card keeps its own position, and "Reset" clears it.
-
-[h2]Upgrades[/h2]
-[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
-When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
 
 [h2]Data[/h2]
 [list]
 [*] AI: [url=https://github.com/YuuLuo/spirenet]SpireNet v2.2[/url] by YuuLuo
 [*] Runs: 1,000 per character at Ascension 10, from the stats in [url=https://github.com/zyf072/Spire2_AIAdvisor]AI Decision Tutor[/url] by zyf072
 [*] Pick rate: how often the AI took the card when a card reward offered it
-[*] Acts: each act has its own tier, so a card can look different in Act 1 and Act 3
+[*] Acts: pick rates are counted separately for each act. Outside a run, the compendium uses the rate for the whole run
 [*] Upgrades: cards that players upgrade first at campfires go up one or two tiers when upgraded
 [*] Colorless cards: pick rates from another AI, [url=https://github.com/hmty-CHEN/AlphaDefect-Public]AlphaDefect[/url] by hmty-CHEN
 [/list]

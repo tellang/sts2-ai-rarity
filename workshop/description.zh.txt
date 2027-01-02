@@ -1,4 +1,12 @@
-这个模组让 AI 越常选的牌看起来越稀有。遗物会加上评级颜色的描边。本模组不替换卡图，可以和你正在用的卡图模组一起使用。
+这个模组让 AI 越常选的牌看起来越稀有。同一张牌到了不同的幕，评级也会变化。遗物会加上评级颜色的描边。本模组不替换卡图，可以和你正在用的卡图模组一起使用。
+
+[h2]分幕评级[/h2]
+[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/acts-zhs.gif[/img]
+AI 在每一幕的选牌都不一样。重振精神的选取率从第一幕的 4% 升到第三幕的 52%，无情猛攻则从 77% 降到 21%。进入下一幕后，卡牌外观也会随之变化。480 张角色卡牌中，有 282 张的评级会随幕变化。
+
+[h2]卡牌升级[/h2]
+[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
+如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。
 
 [h2]制作初衷[/h2]
 有个 AI 在进阶10的胜率是 92%，选牌却和玩家很不一样。岩石铠甲的选取率，玩家是 19%，AI 是 81%。精准正好相反，玩家 37%，AI 只有 1%。
@@ -23,18 +31,15 @@
 已测试可同时使用：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3787302680]Skin Changer[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747583717]SilentCardAnimerRework[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3779055290]IroncladFemPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3747751411]RegentFemPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3749627968]NecrobinderCardPortraits[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857096269]Mechaneko Defect card art[/url]
 
 [h2]调整 S 级卡图位置[/h2]
+[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/adjust-zhs.gif[/img]
 S 级卡牌会截取卡图中间的部分来铺满卡面。如果人物被截掉，请在卡牌放大界面点击“调整卡图”。拖动可以移动卡图，滚轮或滑块最多放大到 2 倍。每张牌的位置单独保存，点击“还原”即可清除。
-
-[h2]卡牌升级[/h2]
-[img]https://raw.githubusercontent.com/tellang/sts2-ai-rarity/main/docs/upgrade.gif[/img]
-如果一张牌升级后达到 S，边框会消失，卡图铺满整张牌。在第二幕，恶魔形态从 A 升到 S，缓冲从 B 升到 S。在火堆选牌时，可以并排看到升级前后的样子。
 
 [h2]数据来源[/h2]
 [list]
 [*] 使用的 AI：[url=https://github.com/YuuLuo/spirenet]SpireNet v2.2[/url]（作者 YuuLuo）
 [*] 对局：进阶10，每个角色 1,000 局，数据来自 [url=https://github.com/zyf072/Spire2_AIAdvisor]AI决策学习[/url]（作者 zyf072）
 [*] 选取率：卡牌奖励中出现该牌时，AI 选它的比例
-[*] 分幕：三幕各有评级，同一张牌在不同幕里外观可能不同
+[*] 分幕：三幕的选取率分别统计。不在对局中时，图鉴显示整局的选取率
 [*] 升级：玩家在火堆优先升级的牌，升级后评级提高一到两级
 [*] 无色牌：使用另一个 AI [url=https://github.com/hmty-CHEN/AlphaDefect-Public]AlphaDefect[/url]（作者 hmty-CHEN）的选取率
 [/list]

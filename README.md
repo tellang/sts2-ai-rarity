@@ -2,13 +2,25 @@
 
 [한국어](README.ko.md) | [English](README.md) | [简体中文](README.zh.md)
 
-The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
+The more often an AI picks a card, the rarer this mod makes it look. The same card can change tier from act to act. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
 
 **[Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)**
 
+![Before, AI pick rate, after](workshop/previews/02-compare.jpg)
+
+## Tiers by act
+
+![Cards changing tier from act to act](docs/acts-eng.gif)
+
+The AI drafts differently in each act. It takes Second Wind 4% of the time in Act 1 and 52% in Act 3, while Unrelenting drops from 77% to 21%. When you reach the next act, your cards change to match. 282 of the 480 character cards have a different tier in at least one act.
+
+## Upgrades
+
 ![Cards that become S when upgraded](docs/upgrade.gif)
 
-![Before, AI pick rate, after](workshop/previews/02-compare.jpg)
+When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
+
+![Upgrading at a campfire](docs/smith.gif)
 
 ## Why I made it
 
@@ -39,13 +51,9 @@ Tested with: [Skin Changer](https://steamcommunity.com/sharedfiles/filedetails/?
 
 ## Adjusting S card art
 
+![Adjusting the art of an S card](docs/adjust-eng.gif)
+
 S cards show the middle of the art, cropped to the card. If that cuts off the character, open the card up close and press "Adjust art". Drag to move the art, and scroll or use the slider to zoom up to 2x. Each card keeps its own position, and "Reset" clears it.
-
-## Upgrades
-
-When an upgrade takes a card to S, the frame disappears and the art fills the card. In Act 2, Demon Form goes from A to S and Buffer from B to S. At a campfire you see both versions side by side before you confirm.
-
-![Upgrading at a campfire](docs/smith.gif)
 
 ## Data
 
@@ -54,7 +62,7 @@ When an upgrade takes a card to S, the frame disappears and the art fills the ca
 - AI: [SpireNet v2.2](https://github.com/YuuLuo/spirenet) by YuuLuo
 - Runs: 1,000 per character at Ascension 10, from the stats in [AI Decision Tutor](https://github.com/zyf072/Spire2_AIAdvisor) by zyf072
 - Pick rate: how often the AI took the card when a card reward offered it
-- Acts: each act has its own tier, so a card can look different in Act 1 and Act 3
+- Acts: pick rates are counted separately for each act. Outside a run, the compendium uses the rate for the whole run
 - Upgrades: cards that players upgrade first at campfires go up one or two tiers when upgraded
 - Colorless cards: pick rates from another AI, [AlphaDefect](https://github.com/hmty-CHEN/AlphaDefect-Public) by hmty-CHEN
 
