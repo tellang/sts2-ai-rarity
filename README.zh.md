@@ -4,6 +4,8 @@
 
 这个模组让 AI 越常选的牌看起来越稀有。遗物会加上评级颜色的描边。本模组不替换卡图，可以和你正在用的卡图模组一起使用。
 
+**[在创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)**
+
 ![升级后变成 S 的卡牌](docs/upgrade.gif)
 
 ![使用前、AI 选取率、使用后](workshop/previews/02-compare.jpg)
@@ -62,18 +64,13 @@ S 级卡牌会截取卡图中间的部分来铺满卡面。如果人物被截掉
 
 ![遗物评级颜色](workshop/previews/05-relics.jpg)
 
-AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大部分遗物使用 Spire Codex 的玩家数据。先古遗物是多选一，使用 AlphaDefect 的选取率。D 级遗物会泛黄，F 级遗物会变成黑白。初始遗物没有评级。
+AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大部分遗物使用 Spire Codex 的玩家数据。先古遗物是多选一，使用 AlphaDefect 的选取率。如果当前角色的遗物数据不足，则使用其他角色的评级。D 级遗物会泛黄，F 级遗物会变成黑白。初始遗物没有评级。
 
 ## 设置
 
 ![设置界面](docs/settings-zhs.jpg)
 
 在游戏设置里打开“模组配置 (BaseLib)”。卡牌和遗物可以分别关闭，全图卡面、闪卡、褪色和动态效果也可以单独开关。设置界面支持简体中文、英文和韩文。
-
-## 版本要求
-
-- 游戏 0.115.0 或更高版本（目前为 public-beta 测试版）
-- [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 或更高版本
 
 ## 注意事项
 
@@ -83,13 +80,20 @@ AI 几乎会拿走所有出现的遗物，选取率分不出高低，所以大�
 
 ## 安装
 
-在[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)订阅即可。目前还在等待审核，审核通过前请这样安装：
+在创意工坊订阅 [AI 稀有度](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)和 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。
 
-1. 从 [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) 下载 `AI-Rarity-1.2.0.zip` 并解压。
+- 游戏 0.115.0 或更高版本（目前为 public-beta 测试版）
+- BaseLib 3.4.10 或更高版本
+
+### 手动安装
+
+无法使用创意工坊时，可以下载文件安装。
+
+1. 从 [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) 下载 zip 文件并解压。
 2. 关闭游戏，把 `AiTier` 文件夹复制到游戏的 `mods` 文件夹。Windows 上也可以运行 `install.bat` 自动完成（提示为韩文）。
-3. 如果没有 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)，请先订阅。
+3. 如果没有 BaseLib，请一并安装。
 
-以后在创意工坊订阅时，请先删除 `mods/AiTier`。
+以后改用创意工坊订阅时，请先删除 `mods/AiTier`。
 
 ## 编译
 

@@ -4,6 +4,8 @@
 
 AI가 자주 고르는 카드일수록 레어도가 높아 보이게 바꾸는 모드입니다. 유물에도 등급 색 테두리가 생깁니다. 일러스트는 바꾸지 않아서 쓰던 일러스트 모드와 함께 쓸 수 있습니다.
 
+**[창작마당에서 구독하기](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)**
+
 ![강화로 S가 되는 카드](docs/upgrade.gif)
 
 ![적용 전, AI 선택률, 적용 후](workshop/previews/02-compare.jpg)
@@ -62,18 +64,13 @@ S 카드는 일러스트 가운데를 카드 크기에 맞춰 보여 줍니다. 
 
 ![유물 등급 색](workshop/previews/05-relics.jpg)
 
-AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수 없습니다. 그래서 대부분의 유물은 Spire Codex의 플레이어 통계를 따릅니다. 고대 유물은 여러 개 중 하나를 고르므로 AlphaDefect의 선택률을 씁니다. D 유물은 누렇게 바래고 F 유물은 흑백이 됩니다. 시작 유물에는 등급이 없습니다.
+AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수 없습니다. 그래서 대부분의 유물은 Spire Codex의 플레이어 통계를 따릅니다. 고대 유물은 여러 개 중 하나를 고르므로 AlphaDefect의 선택률을 씁니다. 내 캐릭터의 기록이 부족한 유물은 다른 캐릭터의 등급을 씁니다. D 유물은 누렇게 바래고 F 유물은 흑백이 됩니다. 시작 유물에는 등급이 없습니다.
 
 ## 설정
 
 ![설정 화면](docs/settings-kor.jpg)
 
 게임 설정의 Mod Configuration (BaseLib)에서 바꿉니다. 카드와 유물 표시를 따로 끌 수 있고 전체 일러스트, 광택, 빛바램, 움직임도 하나씩 끌 수 있습니다. 설정 화면은 한국어, 영어, 중국어(간체)를 지원합니다.
-
-## 지원 버전
-
-- 게임 0.115.0 이상 (현재 public-beta)
-- [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 이상
 
 ## 참고
 
@@ -83,13 +80,20 @@ AI는 나온 유물을 거의 다 가져가서 선택률로 등급을 나눌 수
 
 ## 설치
 
-[창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)에서 구독하면 됩니다. 아직 승인 대기 중이라 승인 전에는 아래 방법으로 설치합니다.
+[AI 레어도](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)와 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)을 창작마당에서 구독합니다.
 
-1. [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest)에서 `AI-Rarity-1.2.0.zip`을 받아 압축을 풉니다.
-2. 게임을 끄고 `install.bat`을 실행합니다.
-3. [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)이 없으면 창작마당에서 구독합니다.
+- 게임 0.115.0 이상 (현재 public-beta)
+- BaseLib 3.4.10 이상
 
-`AiTier` 폴더를 게임의 `mods` 폴더에 직접 넣어도 됩니다. 나중에 창작마당에서 구독할 때는 `mods/AiTier` 폴더를 먼저 지워 주세요.
+### 직접 설치
+
+창작마당을 쓸 수 없을 때는 파일을 받아 설치합니다.
+
+1. [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest)에서 zip 파일을 받아 압축을 풉니다.
+2. 게임을 끄고 `install.bat`을 실행합니다. `AiTier` 폴더를 게임의 `mods` 폴더에 직접 넣어도 됩니다.
+3. BaseLib이 없으면 함께 설치합니다.
+
+직접 설치했다가 창작마당 구독으로 바꿀 때는 `mods/AiTier` 폴더를 먼저 지워 주세요.
 
 ## 빌드
 

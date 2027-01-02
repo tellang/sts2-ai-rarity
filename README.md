@@ -4,6 +4,8 @@
 
 The more often an AI picks a card, the rarer this mod makes it look. Relics get an outline in their tier color. It doesn't replace any art, so your card art mods still work.
 
+**[Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608)**
+
 ![Cards that become S when upgraded](docs/upgrade.gif)
 
 ![Before, AI pick rate, after](workshop/previews/02-compare.jpg)
@@ -62,18 +64,13 @@ Player numbers are Ascension 10 stats from [Spire Codex](https://spire-codex.com
 
 ![Relic tier colors](workshop/previews/05-relics.jpg)
 
-The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates. D relics turn yellow and F relics turn black and white. Starting relics have no tier.
+The AI takes nearly every relic it is offered, so pick rate says little about them. Most relics use player stats from Spire Codex instead. With Ancient relics you pick one of several, so those use AlphaDefect's pick rates. Relics with too few records for your character use another character's tier. D relics turn yellow and F relics turn black and white. Starting relics have no tier.
 
 ## Settings
 
 ![Settings screen](workshop/previews/07-settings.jpg)
 
 Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or relics, and switch full art, foil, fading and animation one by one. The settings are in English, Korean and Simplified Chinese.
-
-## Requirements
-
-- Game version 0.115.0 or later (currently the public-beta branch)
-- [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.10 or later
 
 ## Notes
 
@@ -83,13 +80,20 @@ Open Mod Configuration (BaseLib) in the game settings. You can turn off cards or
 
 ## Install
 
-Subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608). It is still waiting for approval, so until then:
+Subscribe to [AI Rarity](https://steamcommunity.com/sharedfiles/filedetails/?id=3867713608) and [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) on the Workshop.
 
-1. Download `AI-Rarity-1.2.0.zip` from [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) and unzip it.
+- Game version 0.115.0 or later (currently the public-beta branch)
+- BaseLib 3.4.10 or later
+
+### Manual install
+
+If you can't use the Workshop, install from the zip file.
+
+1. Download the zip from [Releases](https://github.com/tellang/sts2-ai-rarity/releases/latest) and unzip it.
 2. Close the game and copy the `AiTier` folder into the game's `mods` folder. On Windows, `install.bat` does this for you (its messages are in Korean).
-3. Subscribe to [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) if you don't have it.
+3. Install BaseLib too if you don't have it.
 
-If you subscribe on the Workshop later, delete `mods/AiTier` first.
+If you switch to the Workshop version later, delete `mods/AiTier` first.
 
 ## Build
 
